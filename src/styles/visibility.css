@@ -1,0 +1,208 @@
+body:not(.layers-on) #layerSide,
+body.layers-on #deskSide,
+body.layers-on #houseSide {
+  display: none !important;
+}
+.layersBtn {
+  height: 36px;
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+  border: 1px solid var(--edge);
+  margin-right: 8px;
+  position: relative;
+}
+.layersBtn.has-opacity:after {
+  position: absolute;
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: #d07425;
+  top: -4px;
+  right: -4px;
+}
+#layerIndicator {
+  position: absolute;
+  z-index: 3;
+  right: 17px;
+  top: 18px;
+  font-size: 12px;
+  min-height: 36px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--accent);
+  box-shadow: 0 3px 12px #23423516;
+}
+#layerSide {
+  min-width: 0;
+  position: relative;
+}
+.alphaTop,
+.alphaFoot {
+  flex-shrink: 0;
+  padding: 17px 18px 12px;
+  display: grid;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.alphaTop h2 {
+  font-size: 17.5px;
+}
+.alphaTop small,
+.alphaFoot small {
+  font-size: 11.5px;
+}
+.alphaPreset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.alphaPreset button {
+  font-size: 12.5px;
+  padding: 0 5px;
+  gap: 6px;
+}
+.alphaFilters {
+  display: flex;
+  gap: 1px;
+  background: var(--mist);
+  border-radius: 8px;
+  padding: 3px;
+  flex-wrap: wrap;
+}
+.alphaFilters button {
+  padding: 0 4px;
+  font-size: 12px;
+  min-height: 30px;
+  flex: 1;
+}
+.alphaFilters button[aria-pressed='true'] {
+  background: var(--panel);
+  box-shadow: 0 1px 4px #23413915;
+}
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--edge);
+  min-height: 34px;
+  border-radius: 8px;
+}
+.searchRow svg {
+  color: var(--muted);
+  width: 15px;
+}
+.searchRow input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: 0;
+  font-size: 13px;
+}
+.searchRow:focus-within {
+  border-color: var(--primary);
+}
+#alphaList {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  scrollbar-width: thin;
+  padding: 0 15px 18px;
+}
+#alphaList section {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+#alphaList section:first-child {
+  border: 0;
+}
+#alphaList h3 {
+  font-size: 13px;
+}
+#alphaList .link {
+  font-size: 11.5px;
+  padding: 0 4px;
+}
+.alphaRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(64px, 26%) 42px;
+  column-gap: 5px;
+  min-height: 37px;
+  align-items: center;
+  border-radius: 8px;
+  padding: 1px 3px;
+}
+.alphaRow .icon {
+  height: 30px;
+  min-height: 30px;
+  width: 24px;
+  padding: 0;
+}
+.alphaRow .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.alphaRow span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.alphaRow[data-depth='1'] span {
+  padding-left: 8px;
+}
+.alphaRow[data-depth='2'] span {
+  padding-left: 16px;
+}
+.alphaRow input {
+  max-width: 100%;
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+  min-height: 28px;
+}
+.alphaRow[data-dim='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.alphaRow.lit {
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+}
+.alphaStep {
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 560;
+  min-height: 27px;
+  font-variant-numeric: tabular-nums;
+}
+.alphaFoot {
+  border-top: 1px solid var(--rule);
+  border-bottom: none;
+  padding: 10px 20px 14px;
+  gap: 3px;
+}
+.alphaEmpty {
+  padding: 18px 5px;
+  color: var(--quiet);
+}
+.quickAlpha {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.quickAlpha .switches button,
+#wholePanel .quickAlpha .switches button {
+  font-size: 12px;
+  padding: 0 3px;
+}
+.quickAlpha > .link {
+  font-size: 12px;
+  padding: 0;
+}

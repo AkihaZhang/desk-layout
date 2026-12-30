@@ -1,0 +1,237 @@
+/* The clock and lamp stay outside the scrolling property panels. */
+#skyTools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 9px;
+  position: relative;
+}
+#skyTools > button {
+  height: 36px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  flex: 1;
+  white-space: nowrap;
+  gap: 7px;
+}
+#skyTools > button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+#skyTools #sceneTime {
+  flex: 1.18;
+}
+#sceneTime > svg:last-child {
+  width: 13px;
+}
+#sceneTime span:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+}
+#lampSwitch small {
+  padding-left: 7px;
+  border-left: 1px solid var(--edge);
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--quiet);
+}
+#lampSwitch strong {
+  font-weight: 600;
+}
+#skyTools #lampSwitch[aria-pressed='true'] {
+  background: #fff2ce;
+  color: #774612;
+  border-color: #ecd799;
+}
+#lampSwitch[aria-pressed='true'] small {
+  color: #885926;
+  border-color: #e2c488;
+}
+#lampSwitch[aria-pressed='true'] svg {
+  fill: #ffcc51;
+}
+#skyPanel {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 8;
+  min-width: 0;
+  width: min(314px, 100vw - 22px);
+  padding: 15px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 14px 45px #11272829;
+  background: var(--panel);
+  color: var(--ink);
+}
+#skyPanel p {
+  margin: 7px 0 0;
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 1.6;
+}
+#skyPanel h3 {
+  font-size: 14px;
+}
+#localTime {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.periodOptions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+}
+.periodOptions button {
+  flex-direction: column;
+  padding: 8px 0;
+  gap: 5px;
+  font-size: 13px;
+  border: 1px solid var(--rule);
+}
+.periodOptions svg {
+  width: 18px;
+  height: 18px;
+}
+#lampFollow {
+  width: 100%;
+  padding: 8px 10px;
+  min-height: 35px;
+  margin-top: 12px;
+  font-size: 13px;
+  justify-content: flex-start;
+  border: 1px solid var(--edge);
+}
+#lampFollow svg:last-child {
+  margin-left: auto;
+}
+#lampFollow[aria-pressed='false'] svg:last-child {
+  display: none;
+}
+#featurePanel {
+  z-index: 9;
+  top: calc(100% - 40px);
+}
+.expanded #skyTools {
+  position: fixed;
+  top: calc(var(--head) + 18px);
+  right: 16px;
+  padding: 4px;
+  background: var(--panel);
+  border-radius: 11px;
+  margin: 0;
+  box-shadow: 0 1px 4px #20312f1f;
+}
+.expanded #skyTools > button {
+  border: 0;
+}
+.expanded #featurePanel {
+  top: calc(100% + 7px);
+}
+@media (max-width: 1300px) {
+  .expanded #lampState {
+    display: none;
+  }
+  .expanded #skyTools {
+    gap: 1px;
+    right: 10px;
+  }
+  .expanded #skyTools > button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1060px) {
+  .expanded #skyTools {
+    top: calc(var(--head) + 68px);
+    padding: 2px;
+  }
+}
+@media (max-width: 895px) {
+  #skyTools > button {
+    padding: 0 6px;
+    font-size: 12px;
+    gap: 5px;
+    height: 32px;
+  }
+  #skyTools {
+    margin-top: 6px;
+    gap: 5px;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  body:not(.expanded) #featureDock:not(.finding) {
+    display: grid;
+    gap: 7px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  body:not(.expanded) #skyTools {
+    margin: 0;
+    gap: 4px;
+  }
+  #featureShortcut,
+  #lampState,
+  #featureDock.finding #skyTools {
+    display: none;
+  }
+  #skyTools > button {
+    height: 34px;
+    padding: 0 7px;
+    gap: 4px;
+    flex: initial;
+  }
+  #skyTools #sceneTime {
+    flex: initial;
+  }
+  #featureDock:not(.finding) .featureBox {
+    padding: 0 7px;
+    gap: 6px;
+    min-width: 0;
+  }
+  #featureSearch {
+    font-size: 13px;
+  }
+  body:not(.expanded) #skyPanel {
+    top: auto;
+    bottom: calc(100% + 10px);
+    max-height: 42vh;
+    overflow: auto;
+  }
+  .expanded #skyTools {
+    top: calc(var(--head) + 55px);
+    padding: 2px;
+    right: 8px;
+  }
+  .expanded #skyTools > button {
+    height: 30px;
+    min-height: 29px;
+  }
+  .expanded #skyPanel {
+    max-height: 55vh;
+    overflow: auto;
+  }
+}
+@media (max-width: 370px) {
+  #skyTools > button {
+    font-size: 11px;
+    gap: 3px;
+    padding: 0 5px;
+  }
+  #sceneTime > svg:last-child {
+    display: none;
+  }
+  #featureSearch {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (min-width: 681px) {
+  #skyPanel {
+    max-height: calc(100vh - var(--head) - 110px);
+    overflow: auto;
+  }
+}

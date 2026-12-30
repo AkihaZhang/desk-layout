@@ -1,0 +1,67 @@
+.sizeEditor {
+  gap: 8px;
+  min-width: 0;
+}
+.sizeEditor .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+  min-height: 26px;
+}
+.sizeEditor .link svg {
+  width: 14px;
+  height: 14px;
+}
+.sizeAxis {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 18px minmax(46px, 1fr) 102px;
+  gap: 11px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sizeAxis input[type='range'] {
+  appearance: auto;
+  border: 0;
+  min-width: 0;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  accent-color: var(--primary);
+  touch-action: pan-y;
+}
+.sizeAxis .field {
+  height: 33px;
+  min-width: 0;
+  margin: 0;
+  background: var(--mist);
+  border-color: var(--rule);
+}
+.sizeAxis .field:focus-within {
+  border-color: var(--primary);
+}
+.sizeAxis input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sizeAxis input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+}
+.sizeEditor .sizeNote {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sizeEditor :disabled {
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .sizeAxis {
+    gap: 8px;
+    grid-template-columns: 15px minmax(39px, 1fr) 95px;
+  }
+}

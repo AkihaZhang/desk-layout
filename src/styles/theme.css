@@ -1,0 +1,80 @@
+/* Shared semantic colors for every panel, editor and popover. */
+body {
+  --panel: #fff;
+  --edge: #d7e2dd;
+  --solid: #126a5d;
+  --mist: #f3f6f5;
+  --muted: #49615b;
+  --disabled: #8b9994;
+  --accent: #146453;
+  --soft: #eaf5f0;
+  --caution: #994821;
+  --sand: #fff2e2;
+  --slider: #bfccc7;
+  --floating: rgba(255, 255, 255, 0.96);
+}
+body[data-light='night'] {
+  --panel: #17212a;
+  --edge: #394b58;
+  --solid: #176e60;
+  --mist: #202e39;
+  --muted: #c0d1d5;
+  --disabled: #83979e;
+  --accent: #8adcc4;
+  --soft: #203d3c;
+  --caution: #ffbc85;
+  --sand: #412f25;
+  --slider: #4c6271;
+  --floating: rgba(24, 35, 45, 0.97);
+  --primary: #84dfc8;
+  --pale: #1e423f;
+  --ink: #edf5f4;
+  --quiet: #a7bbc1;
+  --rule: #30404a;
+  --hover: #273945;
+  --orange: #ffc08d;
+}
+body[data-light='night'] #stage {
+  background: radial-gradient(ellipse at 50% 64%, #344651, #1a2530 88%);
+}
+body[data-light='dusk'] #stage {
+  background: radial-gradient(ellipse at 50% 62%, #f8eadb, #ddcebf 90%);
+}
+body[data-light='night'] #skyTools #lampSwitch[aria-pressed='true'] {
+  background: #49391e;
+  color: #ffdc8d;
+  border-color: #705633;
+}
+body[data-light='night'] #lampSwitch[aria-pressed='true'] small {
+  color: #f8d495;
+  border-color: #776344;
+}
+body[data-light='night'] .schemebar button[aria-pressed='true'],
+body[data-light='night'] .switches button[aria-pressed='true'],
+body[data-light='night'] .modebar button[aria-pressed='true'] {
+  background: #2b514e;
+  color: #aef4df;
+}
+body[data-light='night'] :is(input, select, option, dialog) {
+  color-scheme: dark;
+}
+body[data-light='night'] .toggle input:checked {
+  background: #25947d;
+}
+body[data-light='night'] .toggle input:after {
+  background: #eaf4f4;
+}
+body[data-light='night'] :is(#functionTip, #toast) {
+  background: #183934;
+  box-shadow:
+    0 0 0 1px #42635e,
+    0 6px 24px #0003;
+}
+body[data-light='night'] .featureBox,
+body[data-light='night'] :is(.field, .selector, .searchRow, #renameShot) {
+  border-color: var(--edge);
+}
+body[data-light='night'] #motionMenu,
+body[data-light='night'] dialog {
+  background: var(--panel);
+}

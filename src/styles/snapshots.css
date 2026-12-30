@@ -1,0 +1,776 @@
+/* Constant access to working snapshots from either modelling view. */
+.quickShots {
+  display: flex;
+  align-items: center;
+  flex: none;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--soft);
+  margin-right: 5px;
+}
+.quickShots button {
+  gap: 5px;
+  font-size: 12.7px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font-weight: 550;
+  color: var(--accent);
+  border-radius: 8px;
+}
+.quickShots #snapshotToggle {
+  border-left: 1px solid var(--edge);
+  border-radius: 0 8px 8px 0;
+  padding: 0 8px;
+}
+.quickShots svg {
+  width: 16px;
+  height: 16px;
+}
+#snapshotToggle svg {
+  width: 13px;
+  height: 13px;
+}
+#snapshotCount {
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#snapshotMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 13px);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  width: min(405px, calc(100vw - 22px));
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  box-shadow:
+    0 9px 40px #17352a1f,
+    0 2px 5px #17352a0a;
+  max-height: min(650px, calc(100dvh - 88px));
+  overflow: auto;
+  text-align: left;
+}
+.shotHead,
+.shotBottom,
+.shotActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shotHead h2 {
+  font-size: 17px;
+}
+.shotHead small {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.shotActions button {
+  flex: 1;
+  font-size: 13px;
+  color: var(--primary);
+  gap: 7px;
+  justify-content: center;
+}
+.shotActions button:first-child {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--edge);
+}
+.shotBottom {
+  justify-content: space-between;
+}
+.shotBottom small {
+  line-height: 1.55;
+  font-size: 11.5px;
+}
+.shotBottom .link {
+  padding: 0 2px;
+  gap: 5px;
+  font-size: 12px;
+  flex: none;
+}
+.shotBottom .link svg,
+.shotActions svg {
+  width: 16px;
+  height: 16px;
+}
+#savedList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--rule);
+  padding: 6px 0;
+  display: grid;
+  gap: 3px;
+  min-height: 90px;
+}
+.savedRow {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto 27px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 5px;
+  border-radius: 10px;
+}
+.savedRow .thumb {
+  overflow: hidden;
+  padding: 0;
+  width: 78px;
+  height: 51px;
+  background: var(--mist);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+}
+.savedRow.recent {
+  background: var(--soft);
+}
+.savedInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 2px;
+}
+.savedInfo small,
+.shotTitle {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.7;
+}
+button.shotTitle {
+  padding: 0;
+  min-height: 24px;
+  display: block;
+  text-align: left;
+  font-size: 12.6px;
+  font-weight: 580;
+}
+.shotTitle svg {
+  width: 11px;
+  height: 11px;
+  margin-left: 5px;
+  vertical-align: middle;
+  color: var(--muted);
+}
+#renameShot {
+  height: 25px;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--primary);
+}
+#snapshotMenu .miniIcon {
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  width: 27px;
+  color: var(--muted);
+}
+.miniIcon svg {
+  width: 15px;
+  height: 15px;
+}
+.savedRow .recallBtn {
+  background: var(--solid);
+  color: white;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 0 10px;
+}
+.savedRow .recallBtn:hover {
+  background: #0e554b;
+}
+.savedRow .sure {
+  padding: 0 5px;
+  min-height: 30px;
+  background: var(--sand);
+  color: var(--caution);
+  font-size: 12px;
+}
+.noState {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  padding: 14px;
+  gap: 7px;
+  color: var(--quiet);
+}
+.noState svg {
+  width: 24px;
+  height: 24px;
+}
+.noState strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.noState small {
+  font-size: 12px;
+}
+@media (min-width: 1211px) {
+  .appbar {
+    grid-template-columns: auto minmax(147px, 1fr) auto minmax(453px, 1fr);
+    gap: clamp(12px, 1.3vw, 25px);
+  }
+}
+@media (max-width: 1290px) and (min-width: 1211px) {
+  .appbar {
+    gap: 13px;
+    padding: 0 16px;
+  }
+  .appbar .schemebar button {
+    padding: 0 11px;
+  }
+  .modebar button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 1210px) {
+  .appbar {
+    grid-template-columns: auto auto auto 1fr;
+    gap: 9px;
+    padding: 0 14px;
+  }
+  .quickShots button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .quickShots #snapshotToggle {
+    padding: 0 6px;
+  }
+  .righttools button.primary {
+    margin-left: 5px;
+  }
+  .appbar .brand span {
+    display: none;
+  }
+  .appbar .insignia {
+    display: none;
+  }
+}
+@media (max-width: 1130px) {
+  .appbar .schemebar button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .modebar button {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .righttools .icon {
+    width: 29px;
+  }
+  .appbar .brand h1 {
+    font-size: 16px;
+  }
+  .appbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .righttools {
+    gap: 0;
+  }
+  .layersBtn {
+    padding: 0 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 681px) {
+  .appbar .brand {
+    display: none;
+  }
+  .appbar {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+  .layersBtn svg {
+    display: none;
+  }
+  .appbar .schemebar button {
+    padding: 0 6px;
+  }
+  .righttools button.primary {
+    padding: 0 9px;
+    gap: 5px;
+  }
+}
+@media (max-width: 937px) {
+  .quickShots #shotCreate svg,
+  #snapshotToggle svg,
+  .appbar .modebar button svg,
+  .righttools button.primary svg:last-child {
+    display: none;
+  }
+  .quickShots button {
+    font-size: 12px;
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .righttools .icon {
+    width: 28px;
+  }
+  .appbar .righttools {
+    gap: 0;
+  }
+  .appbar .schemebar button {
+    font-size: 11.7px;
+    padding: 0 4px;
+  }
+  .righttools button.primary {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 810px) {
+  .righttools [data-action='guide'],
+  .righttools button.primary svg {
+    display: none;
+  }
+  .righttools button.primary {
+    margin-left: 1px;
+  }
+  .appbar .modebar button {
+    padding: 0 5px;
+  }
+  .appbar .schemebar button {
+    font-size: 11.4px;
+    padding: 0 4px;
+  }
+  .appbar .schemebar {
+    gap: 0;
+  }
+  .righttools .icon {
+    width: 24px;
+  }
+  .appbar {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  #snapshotCount {
+    display: none;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  .appbar {
+    padding: 5px 9px 7px;
+    gap: 6px 0;
+  }
+  .quickShots button {
+    height: 31px;
+    min-height: 31px;
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .quickShots {
+    margin-right: 4px;
+  }
+  .quickShots #snapshotToggle {
+    padding: 0 6px;
+  }
+  .righttools .layersBtn {
+    padding: 0 6px;
+    margin-right: 2px;
+  }
+  .appbar .righttools {
+    position: static;
+  }
+  .appbar .schemebar button {
+    font-size: 12.5px;
+  }
+  .appbar .modebar button {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  #snapshotMenu {
+    top: 50px;
+    right: 9px;
+    max-height: calc(100dvh - 65px);
+    padding: 12px;
+    width: min(405px, calc(100vw - 18px));
+  }
+  .savedRow {
+    grid-template-columns: 60px minmax(0, 1fr) auto 25px;
+    gap: 5px;
+  }
+  .savedRow .thumb {
+    width: 60px;
+    height: 40px;
+  }
+}
+@media (max-width: 365px) {
+  .appbar .modebar button {
+    padding: 0 4px;
+  }
+  .appbar {
+    padding-inline: 4px;
+  }
+  .righttools button.primary {
+    font-size: 11.5px;
+    padding: 0 5px;
+  }
+  .quickShots button,
+  .quickShots #snapshotToggle {
+    font-size: 11.5px;
+    padding: 0 4px;
+  }
+  .layerBtn {
+    margin: 0;
+  }
+  .righttools .icon {
+    width: 23px;
+  }
+  .appbar .schemebar button {
+    font-size: 11.8px;
+  }
+}
+@media (max-width: 336px) {
+  .righttools [data-action='redo'] {
+    display: none;
+  }
+}
+@media (min-width: 1211px) {
+  .appbar {
+    grid-template-columns: auto auto minmax(max-content, 1fr) auto;
+  }
+  .appbar .schemebar {
+    justify-self: center;
+  }
+}
+@media (min-width: 1211px) and (max-width: 1360px) {
+  .appbar .brand span {
+    display: none;
+  }
+  .appbar .insignia {
+    display: none;
+  }
+  .appbar .righttools .icon {
+    width: 30px;
+  }
+  .appbar .modebar button {
+    padding-inline: 9px;
+  }
+  .appbar .schemebar button {
+    padding-inline: 9px;
+  }
+  .appbar {
+    gap: 12px;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1210px) {
+  .appbar {
+    grid-template-columns: auto auto minmax(max-content, 1fr) auto;
+  }
+  .appbar .schemebar {
+    justify-self: center;
+  }
+}
+@media (max-width: 390px) {
+  button.shotTitle svg {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .in-house .roomtools button {
+    width: 26px;
+  }
+  .in-house .roomtools {
+    gap: 0;
+    padding-inline: 2px;
+  }
+  .in-house .zoom button {
+    width: 26px;
+  }
+  .zoom button#motionControl {
+    min-width: 46px;
+    padding: 0 3px;
+  }
+}
+@media (max-width: 350px) {
+  .in-house .roomtools {
+    left: 2px;
+  }
+  .in-house .zoom {
+    right: 2px;
+  }
+  .in-house .roomtools button {
+    width: 24px;
+  }
+  .in-house .zoom button {
+    width: 23px;
+  }
+  .in-house .zoom #zoomvalue {
+    width: 30px;
+  }
+  .zoom button#motionControl {
+    font-size: 9px;
+    min-width: 39px;
+  }
+}
+
+.objRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 3px;
+}
+.objRow .objEye {
+  justify-content: center;
+  color: var(--caution);
+  padding: 0;
+}
+.objRow .objEye[aria-pressed='true'] {
+  background: none;
+  color: var(--muted);
+}
+.objRow .objEye:hover,
+.objRow .objEye[aria-pressed='true']:hover {
+  background: var(--soft);
+}
+.objlist .objEye svg:last-child {
+  width: 16px;
+}
+.alphaTools,
+.brushOptions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brushOptions {
+  padding: 4px 9px;
+  background: var(--soft);
+  border-radius: 8px;
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: 12.5px;
+}
+.brushOptions label {
+  font-size: 12px;
+  gap: 8px;
+  min-height: 27px;
+  display: inline-flex;
+}
+.alphaTools button.brushBtn {
+  font-size: 12px;
+  background: var(--soft);
+  color: var(--accent);
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+.alphaTools .brushBtn svg {
+  width: 14px;
+}
+.alphaTools .brushBtn[aria-pressed='true'] {
+  background: var(--solid);
+  color: white;
+}
+body.hide-pick #view canvas {
+  cursor: crosshair !important;
+}
+body.hide-pick #homeHint,
+body.hide-pick #hint {
+  font-size: 0;
+}
+body.hide-pick #homeHint > *,
+body.hide-pick #hint > * {
+  display: none;
+}
+body.hide-pick #homeHint::after,
+body.hide-pick #hint::after {
+  content: '单击隐藏 · 拖动转向 · Shift 点选部件 · Esc 退出';
+  font-size: 12px;
+}
+.visibilityFilter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.visibilityFilter .searchRow {
+  min-width: 0;
+}
+.visibilityFilter button {
+  font-size: 12px;
+  padding: 0 7px;
+  gap: 4px;
+  background: var(--mist);
+}
+.visibilityFilter button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--primary);
+}
+.alphaFilters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+}
+.alphaFilters button {
+  min-height: 26px;
+}
+@media (max-height: 710px) {
+  .alphaTop,
+  .alphaFoot {
+    gap: 5px;
+    padding: 9px 12px;
+  }
+  .alphaTools .icon {
+    height: 27px;
+    min-height: 27px;
+  }
+  .alphaTop small {
+    display: none;
+  }
+  .alphaPreset {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .alphaPreset button {
+    font-size: 11.5px;
+    min-height: 29px;
+    padding: 0;
+  }
+  .alphaPreset svg {
+    display: none;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  .alphaFilters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .alphaFilters button {
+    flex: 1 0 30px;
+    padding: 0 2px;
+    font-size: 11px;
+  }
+  .alphaFoot {
+    padding: 5px 12px;
+    gap: 2px;
+  }
+  .alphaFoot label {
+    min-height: 27px;
+    font-size: 12px;
+  }
+  .alphaPreset {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .alphaPreset button {
+    font-size: 11px;
+    min-height: 29px;
+    padding: 0 1px;
+  }
+  .alphaPreset svg {
+    display: none;
+  }
+  .alphaTop {
+    gap: 6px;
+    padding: 9px 12px;
+  }
+  .brushOptions {
+    padding: 1px 6px;
+  }
+}
+@media (max-width: 1400px) {
+  .showRead {
+    display: none;
+  }
+}
+@media (min-width: 1401px) {
+  .showRead {
+    display: inline;
+  }
+}
+
+#drawerSwitcher {
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  gap: 3px;
+  padding: 4px;
+  z-index: 6;
+}
+#drawerSwitcher button {
+  height: 33px;
+  min-height: 29px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 13px;
+}
+#drawerSwitcher svg {
+  height: 16px;
+  width: 16px;
+}
+.browsing-drawer #drawerSwitcher {
+  bottom: 19px;
+}
+body.browsing-drawer #hint,
+body.browsing-drawer #key {
+  display: none !important;
+}
+.appbar button.insignia {
+  padding: 0;
+  border: 0;
+  min-height: 0;
+}
+.appbar button.insignia:hover {
+  background: var(--pale);
+  color: var(--primary);
+}
+@media (max-width: 1050px) {
+  body #drawerSwitcher {
+    left: 50%;
+    bottom: 64px;
+  }
+}
+@media (max-width: 760px), (max-height: 600px) {
+  body #drawerSwitcher {
+    bottom: 50px;
+    gap: 0;
+    padding: 2px;
+  }
+  #drawerSwitcher button {
+    padding: 0 7px;
+    font-size: 11px;
+    min-height: 25px;
+    height: 25px;
+  }
+  #drawerSwitcher svg {
+    width: 13px;
+    height: 13px;
+  }
+  .in-house .roomtools [data-hact='measure'] {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .in-house .roomtools [data-hact='doorPath'] {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 570px) {
+  .roomtools [data-hact='orbit'] {
+    display: none;
+  }
+}
+
+/* A permanent entry, shared by the room, worktop and visibility panels. */

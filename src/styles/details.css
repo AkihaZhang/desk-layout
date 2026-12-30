@@ -1,0 +1,400 @@
+.socketSwitcher {
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+  gap: 2px;
+}
+.socketSwitcher button {
+  font-size: 13px;
+}
+@media (max-width: 1210px) {
+  .appbar {
+    grid-template-columns: auto minmax(135px, 1fr) auto minmax(280px, 1fr);
+  }
+  .layersBtn {
+    margin-right: 5px;
+    padding: 0 8px;
+  }
+  #layerIndicator {
+    top: 69px;
+    right: 12px;
+  }
+}
+@media (max-width: 1060px) {
+  .layersBtn {
+    padding: 0 6px;
+    gap: 4px;
+    margin-right: 3px;
+  }
+  .layersBtn svg {
+    display: none;
+  }
+  .appbar {
+    grid-template-columns: auto auto auto 1fr;
+  }
+}
+@media (max-width: 965px) {
+  .appbar .brand .insignia {
+    display: none;
+  }
+  .appbar .brand h1 {
+    font-size: 15px;
+  }
+  .righttools .primary {
+    margin-left: 4px;
+  }
+  .appbar .righttools {
+    gap: 0;
+  }
+  .appbar {
+    gap: 6px;
+  }
+}
+@media (max-width: 902px) and (min-width: 681px) {
+  .appbar .brand {
+    display: none;
+  }
+  .appbar {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+  .appbar .righttools .primary {
+    padding: 0 8px;
+  }
+  .alphaFilters button {
+    padding: 0 3px;
+  }
+}
+@media (max-width: 774px) and (min-width: 681px) {
+  .righttools .primary svg:last-child,
+  .righttools [data-action='guide'] {
+    display: none;
+  }
+  .appbar .schemebar button {
+    padding: 0 5px;
+    font-size: 11.5px;
+  }
+  .righttools .icon {
+    width: 26px;
+  }
+  .righttools .primary {
+    margin-left: 1px;
+  }
+  .alphaTop {
+    padding: 10px 12px;
+  }
+  .modebar button {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  .layersBtn {
+    font-size: 12px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 8px;
+    margin-right: 5px;
+  }
+  .alphaTop {
+    padding: 11px 15px 9px;
+    gap: 7px;
+  }
+  .alphaTop h2 {
+    font-size: 16px;
+  }
+  .alphaTop .row {
+    height: 26px;
+  }
+  .alphaTop small,
+  .alphaFoot small {
+    display: none;
+  }
+  .alphaFoot {
+    padding: 4px 16px 6px;
+  }
+  .alphaPreset {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .alphaPreset .outlined {
+    font-size: 11.5px;
+    padding: 0 1px;
+    min-height: 31px;
+  }
+  .alphaPreset button svg {
+    display: none;
+  }
+  .alphaFilters button {
+    padding: 0 3px;
+  }
+  .searchRow {
+    padding: 4px 9px;
+    min-height: 30px;
+  }
+  .searchRow input {
+    font-size: 14px;
+  }
+  #alphaList {
+    padding: 0 12px 12px;
+  }
+  #layerIndicator {
+    top: 51px;
+    left: 9px;
+    right: auto;
+    min-height: 28px;
+    font-size: 11px;
+  }
+  .socketSwitcher {
+    top: 52px;
+  }
+  .socketSwitcher button {
+    font-size: 11.5px;
+    min-height: 26px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 355px) {
+  .layersBtn {
+    padding: 0 6px;
+  }
+  .modebar button {
+    padding: 0 7px;
+  }
+  .righttools .icon {
+    width: 25px;
+  }
+  .appbar {
+    padding: 4px 7px 5px;
+    gap: 4px 0;
+  }
+  .righttools .primary {
+    margin-left: 1px;
+  }
+}
+@media (max-height: 650px) {
+  .alphaTop small,
+  .alphaFoot small {
+    display: none;
+  }
+  .alphaTop {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+  .alphaPreset {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .alphaPreset button {
+    font-size: 11px;
+    min-height: 30px;
+    padding: 0 2px;
+  }
+  .alphaPreset button svg {
+    display: none;
+  }
+  .alphaFoot {
+    padding: 4px 13px;
+  }
+  .alphaFilters button {
+    font-size: 11px;
+    min-height: 26px;
+    padding: 0 2px;
+  }
+  .alphaTop .row {
+    height: 25px;
+  }
+  #alphaList {
+    padding: 0 9px 12px;
+  }
+}
+@media (max-height: 510px) {
+  #layerSide {
+    overflow-y: auto;
+  }
+  .alphaTop,
+  .alphaFoot,
+  #alphaList {
+    flex-shrink: 0;
+  }
+  #alphaList {
+    flex: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-height: 465px) and (min-width: 681px) {
+  .socketSwitcher {
+    top: 51px;
+    padding: 2px 3px;
+  }
+  .socketSwitcher button {
+    min-height: 25px !important;
+    height: 25px;
+    font-size: 11px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 990px) {
+  #layerIndicator {
+    top: auto;
+    left: auto;
+    right: 9px;
+    bottom: 61px;
+    min-height: 29px;
+    font-size: 11.5px;
+  }
+}
+body:has(#socketSwitcher:not([hidden])) #hint .narrow {
+  font-size: 0;
+}
+body:has(#socketSwitcher:not([hidden])) #hint .narrow:before {
+  content: '拖动旋转插座';
+  font-size: 12px;
+}
+
+.deviceVis .eqCmd {
+  display: flex;
+  gap: 9px;
+}
+.deviceVis .eqCmd button.link {
+  font-size: 12px;
+  min-height: 24px;
+  padding: 0;
+}
+.deviceVis .eqList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#wholePanel .deviceVis,
+#sidebar .deviceVis {
+  gap: 9px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+.deviceVis .eqEye {
+  padding: 0 4px;
+  font-size: 12.5px;
+  gap: 5px;
+  border-radius: 7px;
+  min-height: 33px;
+  background: var(--mist);
+  color: var(--muted);
+  border: 1px solid var(--edge);
+}
+.eqEye svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  stroke-width: 1.8;
+}
+.deviceVis .eqEye[aria-pressed='false'] {
+  color: var(--disabled);
+  background: var(--sand);
+  border-color: var(--edge);
+}
+.deviceVis .eqEye[aria-pressed='false'] span {
+  text-decoration: line-through;
+}
+.deviceVis .eqEye[aria-pressed='false'] svg {
+  color: var(--caution);
+}
+.deviceVis .eqEye[data-soft='true'] {
+  border-style: dashed;
+  background: var(--soft);
+}
+.deviceVis .eqEye:hover {
+  border-color: #7da598;
+}
+.deviceVis .tieCables {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 24px;
+}
+@media (max-width: 445px) {
+  .deviceVis .eqEye {
+    min-height: 35px;
+  }
+}
+
+#motionMenu {
+  position: absolute;
+  right: 18px;
+  bottom: 73px;
+  z-index: 6;
+  width: min(282px, calc(100% - 36px));
+  padding: 15px;
+  display: grid;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  box-shadow: 0 6px 26px #23423524;
+}
+#motionMenu small {
+  font-size: 12px;
+  line-height: 1.65;
+}
+#motionMenu .switches button {
+  flex: 1;
+}
+#motionMenu[hidden] {
+  display: none;
+}
+.zoom button#motionControl {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 70px;
+  gap: 4px;
+  position: relative;
+  padding: 0 8px;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.7px;
+  color: var(--primary);
+}
+#motionControl::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  height: 18px;
+  width: 1px;
+  background: var(--rule);
+}
+.zoom button#motionControl svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 1100px) {
+  #checkHint {
+    left: auto;
+    right: 20px;
+    bottom: 74px;
+  }
+}
+@media (max-width: 990px) {
+  #checkHint {
+    right: auto;
+    left: 10px;
+    bottom: 60px;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  #motionMenu {
+    bottom: 52px;
+    right: 9px;
+    width: min(280px, calc(100% - 18px));
+    gap: 9px;
+    padding: 12px;
+  }
+  .zoom button#motionControl {
+    font-size: 10.6px;
+    padding: 0 5px;
+    min-width: 56px;
+    gap: 2px;
+  }
+  #motionControl svg {
+    display: none;
+  }
+}

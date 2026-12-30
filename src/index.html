@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="在三维书房中摆放电脑、电钢琴和家具，校正实测尺寸，检查接线与空间余量，保存自己的方案。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23126a5d'/%3E%3Cpath d='M20 6 32 13v14l-12 7-12-7V13zM8 13l12 7 12-7M20 20v14' stroke='white' fill='none' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>墨屿书房 · 全屋布局 3D</title>
+    <!-- ROOM_STYLES -->
+  </head>
+  <body class="in-house">
+    <header class="appbar">
+      <div class="brand">
+        <button class="insignia" data-action="guide" aria-label="打开操作帮助">
+          <i data-i="Box"></i>
+        </button>
+        <div>
+          <h1>墨屿书房</h1>
+          <span>全屋布局 · 3D</span>
+        </div>
+      </div>
+      <nav class="modebar" aria-label="切换工作区">
+        <button data-home="room" aria-pressed="true"><i data-i="House"></i>全屋</button
+        ><button data-home="desk" aria-pressed="false"><i data-i="Monitor"></i>书桌</button>
+      </nav>
+      <nav class="schemebar house-only" id="arrangements" aria-label="切换全屋摆位">
+        <button data-layout="video">视频摆位</button><button data-layout="ergo">工学椅</button
+        ><button data-layout="wall">钢琴换墙</button><button data-layout="swap">琴桌互换</button>
+      </nav>
+      <nav aria-label="三种方案" id="schemes" class="schemebar">
+        <button data-scheme="A"><b>A</b>桌下右侧</button>
+        <button data-scheme="B"><b>B</b>桌面右端</button>
+        <button data-scheme="C"><b>C</b>桌下左侧</button>
+      </nav>
+      <div class="righttools">
+        <div class="quickShots" role="group" aria-label="存取快照">
+          <button id="shotCreate" data-shot="add" aria-label="存快照">
+            <i data-i="Camera"></i><span>存快照</span>
+          </button>
+          <button
+            id="snapshotToggle"
+            data-shot="toggle"
+            aria-label="读取与恢复快照"
+            aria-controls="snapshotMenu"
+            aria-expanded="false"
+          >
+            <span><span class="showRead">读取 / </span>恢复</span><b id="snapshotCount">0</b
+            ><i data-i="ChevronDown"></i>
+          </button>
+        </div>
+        <section id="snapshotMenu" hidden aria-label="读取与恢复快照"></section>
+        <input
+          type="file"
+          id="snapshotInput"
+          accept=".json,.html,.htm,application/json,text/html"
+          hidden
+        />
+        <button
+          class="layersBtn"
+          data-layer-op="toggle"
+          title="物件显隐与透明度"
+          aria-label="显隐与透明度"
+          aria-pressed="false"
+        >
+          <i data-i="Layers"></i><span>显隐</span>
+        </button>
+        <button class="icon" data-action="undo" aria-label="撤销" title="撤销上次操作">
+          <i data-i="Undo2"></i></button
+        ><button class="icon" data-action="redo" aria-label="重做" title="重做">
+          <i data-i="Redo2"></i>
+        </button>
+        <button class="icon" data-action="guide" title="操作帮助与资料" aria-label="操作帮助与资料">
+          <i data-i="CircleHelp"></i>
+        </button>
+        <button class="primary" data-action="exports" aria-haspopup="true" aria-expanded="false">
+          <i data-i="Download"></i>保存<i data-i="ChevronDown"></i>
+        </button>
+        <div id="exports" class="dropdown float" hidden>
+          <button data-action="save">
+            <i data-i="FileCode2"></i>保存当前交互模型 <small>HTML</small>
+          </button>
+          <button data-action="glb">
+            <i data-i="Box"></i><span class="house-only">导出全屋剖面</span
+            ><span class="work-only">导出书桌模型</span> <small>GLB</small>
+          </button>
+          <button data-action="closed" class="house-only">
+            <i data-i="House"></i>导出含四墙和天花的全屋 <small>GLB</small>
+          </button>
+          <button data-action="snap"><i data-i="Camera"></i>保存当前视角 <small>PNG</small></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="三维书房模型">
+        <div id="view"></div>
+        <div id="viewportLabels"></div>
+        <canvas id="homeLabels" class="house-only" aria-hidden="true"></canvas>
+        <nav class="float house-only roomcams" aria-label="全屋视角">
+          <button data-look="overview"><i data-i="Box"></i>全景</button
+          ><button data-look="top">俯视</button><button data-look="frontDoor">门口</button
+          ><button data-look="sitting">入座</button><button data-look="music">琴前</button
+          ><button data-look="opposite">对墙</button><button data-look="reverse">反向</button>
+        </nav>
+        <div class="float house-only roomtools">
+          <button data-hact="move" title="拖动摆放" aria-label="拖动摆放"><i data-i="Move"></i></button>
+          <button data-hact="orbit" title="只旋转视角" aria-label="只旋转视角">
+            <i data-i="Orbit"></i>
+          </button>
+          <button data-hact="tape" title="取两点测距" aria-label="取两点测距">
+            <i data-i="Ruler"></i>
+          </button>
+          <span></span>
+          <button data-hact="measure" title="显示尺寸" aria-label="显示尺寸">
+            <i data-i="Scaling"></i>
+          </button>
+          <button data-hact="doorPath" title="显示门扇轨迹" aria-label="显示门扇轨迹">
+            <i data-i="DoorOpen"></i>
+          </button>
+          <button data-hact="drawers" title="开合抽屉" aria-label="开合抽屉">
+            <i data-i="Archive"></i>
+          </button>
+          <button data-hact="wire" title="查看全屋接线" aria-label="查看全屋接线">
+            <i data-i="Cable"></i>
+          </button>
+          <span></span>
+          <button data-hact="expand" title="展开模型区" aria-label="展开模型区">
+            <i data-i="Maximize2"></i>
+          </button>
+        </div>
+        <div id="homeHint" class="float house-only"></div>
+        <div class="house-only" id="checkHint"></div>
+        <nav class="float views" aria-label="视角">
+          <button data-camera="angle"><i data-i="Box"></i>立体</button
+          ><button data-camera="front">正面</button><button data-camera="top">俯视</button
+          ><button data-camera="under">桌下</button
+          ><button data-action="port" title="模拟右立板开孔">侧孔</button
+          ><button data-camera="floor" title="从上往下检查腿部空间">腿位</button
+          ><button data-camera="back">背面</button><button data-camera="room">全景</button>
+        </nav>
+        <div class="float toolbar">
+          <button data-action="measure" title="显示放置尺寸" aria-label="显示放置尺寸">
+            <i data-i="Ruler"></i>
+          </button>
+          <button data-action="wire" title="显示或隐藏彩色走线" aria-label="显示或隐藏彩色走线">
+            <i data-i="Cable"></i>
+          </button>
+          <button data-action="drawers" title="开合抽屉" aria-label="开合抽屉">
+            <i data-i="Archive"></i>
+          </button>
+          <button data-action="cab" title="隐藏或显示吊柜" aria-label="隐藏或显示吊柜">
+            <i data-i="PanelTop"></i>
+          </button>
+          <span></span>
+          <button data-action="expand" title="展开模型区" aria-label="展开模型区">
+            <i data-i="Maximize2"></i>
+          </button>
+        </div>
+        <div id="key" class="float" hidden></div>
+        <button id="layerIndicator" data-layer-op="restore" hidden>恢复显隐</button>
+        <div id="psSwitcher" class="socketSwitcher float" role="group" aria-label="近看 PS5 Slim" hidden>
+          <button data-action="psFront">正面</button><button data-action="psBack">背面</button
+          ><button data-action="psWire">接线</button><button data-action="leavePs">返回</button>
+        </div>
+        <div id="drawerSwitcher" class="float" role="group" aria-label="近看抽屉" hidden>
+          <button data-action="phonesView"><i data-i="Headphones"></i>左抽屉</button
+          ><button data-action="xiView"><i data-i="Archive"></i>中抽屉</button>
+          <button data-action="leaveCollection"><i data-i="Undo2"></i>返回</button>
+        </div>
+        <div class="socketSwitcher float" id="socketSwitcher" hidden>
+          <button data-set="socket" data-val="empty">空面板</button
+          ><button data-set="socket" data-val="photo">照片示意</button
+          ><button data-set="socket" data-val="plan">接插排</button>
+        </div>
+        <section id="motionMenu" hidden aria-label="移动画质">
+          <div class="row space">
+            <h3>移动画质</h3>
+            <small>目标 60 FPS</small>
+          </div>
+          <div class="switches">
+            <button data-quality="auto">自动</button><button data-quality="speed">流畅</button
+            ><button data-quality="native">原画</button>
+          </div>
+          <small
+            >移动时显示实测帧率。自动模式根据帧率调整清晰度，停下后恢复高清。按住 Shift 加速。</small
+          >
+        </section>
+        <div class="float zoom">
+          <button
+            id="motionControl"
+            aria-expanded="false"
+            aria-controls="motionMenu"
+            title="移动画质与实测帧率"
+            aria-label="移动画质与实测帧率"
+          >
+            <span id="fps">自动</span><i data-i="ChevronDown"></i></button
+          ><button data-action="minus" title="缩小" aria-label="缩小"><i data-i="Minus"></i></button
+          ><button id="zoomvalue" data-action="recenter" title="重置视角">100%</button
+          ><button data-action="plus" title="放大" aria-label="放大"><i data-i="Plus"></i></button
+          ><button data-action="recenter" title="重置视角" aria-label="重置视角">
+            <i data-i="Scan"></i>
+          </button>
+        </div>
+        <div id="hint" class="float">
+          <i data-i="MousePointer2"></i
+          ><span class="wide">拖动设备调整位置　·　拖空白旋转　·　滚轮缩放</span
+          ><span class="narrow">拖设备摆放 · 拖空白旋转 · 双指缩放</span>
+        </div>
+        <div id="toast" role="status" aria-live="polite" hidden></div>
+        <div id="error" hidden>
+          <h2>浏览器未启用 3D 绘图</h2>
+          <p>请在开启硬件加速的新版 Chrome、Edge 或 Safari 中打开此文件。</p>
+          <span></span>
+        </div>
+      </section>
+      <section id="featureDock" aria-label="搜索与光照">
+        <div class="featureBox" role="search" aria-label="全局功能搜索">
+          <i data-i="Search"></i>
+          <input
+            type="search"
+            id="featureSearch"
+            placeholder="搜索功能或物件"
+            aria-label="搜索功能或物件"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="featureResults"
+            aria-expanded="false"
+            aria-keyshortcuts="Control+k Meta+k /"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+            enterkeyhint="go"
+          />
+          <kbd id="featureShortcut">⌘ K</kbd>
+          <button id="featureClose" aria-label="关闭功能搜索" hidden><i data-i="X"></i></button>
+        </div>
+        <div id="skyTools" role="group" aria-label="昼夜与灯光">
+          <button id="sceneTime" aria-controls="skyPanel" aria-expanded="false">
+            <span data-period-icon="light"><i data-i="Sun"></i></span
+            ><span data-period-icon="dusk" hidden><i data-i="Sunset"></i></span
+            ><span data-period-icon="night" hidden><i data-i="Moon"></i></span>
+            <span id="timeText">自动</span><i data-i="ChevronDown"></i>
+          </button>
+          <button id="lampSwitch" aria-pressed="false">
+            <i data-i="Lightbulb"></i><strong id="lampText">灯关</strong
+            ><small id="lampState">自动</small>
+          </button>
+          <section id="skyPanel" hidden aria-label="昼夜设置">
+            <div class="row space">
+              <h3>场景光照</h3>
+              <small>本地时间 <time id="localTime"></time></small>
+            </div>
+            <div class="periodOptions">
+              <button data-period="auto"><i data-i="Clock3"></i>自动</button>
+              <button data-period="light"><i data-i="Sun"></i>白天</button>
+              <button data-period="dusk"><i data-i="Sunset"></i>黄昏</button>
+              <button data-period="night"><i data-i="Moon"></i>夜间</button>
+            </div>
+            <p>06:00 白天　18:00 黄昏　19:00 夜间</p>
+            <button id="lampFollow">
+              <i data-i="Lightbulb"></i><span id="lampFollowText">夜间自动开灯</span
+              ><i data-i="Check"></i>
+            </button>
+            <p id="lampNote"></p>
+          </section>
+        </div>
+        <section id="featurePanel" aria-label="搜索结果" hidden>
+          <div class="findTop">
+            <strong id="featureTitle" role="status"></strong><small>↑ ↓ 选择　↵ 打开</small>
+          </div>
+          <div id="featureResults" role="listbox" aria-label="匹配的功能与物件"></div>
+        </section>
+      </section>
+      <aside id="layerSide" aria-label="物件显隐与透明度"></aside>
+      <aside id="houseSide" class="house-only">
+        <nav class="tabs" aria-label="全屋工具">
+          <button data-htab="place"><i data-i="SlidersHorizontal"></i>摆放</button
+          ><button data-htab="add"><i data-i="Plus"></i>添置</button
+          ><button data-htab="size"><i data-i="House"></i>房间</button
+          ><button data-htab="check"><i data-i="Scan"></i>检查</button>
+        </nav>
+        <div id="wholePanel"></div>
+      </aside>
+      <aside id="deskSide">
+        <nav class="tabs" aria-label="面板">
+          <button data-tab="layout"><i data-i="SlidersHorizontal"></i>摆放</button
+          ><button data-tab="wiring"><i data-i="Cable"></i>走线</button
+          ><button data-tab="size"><i data-i="Ruler"></i>尺寸</button>
+        </nav>
+        <div id="sidebar"></div>
+      </aside>
+    </main>
+    <div id="functionTip" role="tooltip" hidden><strong></strong><span></span></div>
+    <dialog id="guide">
+      <div class="modal-top">
+        <h2>操作与尺寸依据</h2>
+        <button class="icon" data-action="close" aria-label="关闭"><i data-i="X"></i></button>
+      </div>
+      <section>
+        <h3>功能搜索与提示</h3>
+        <p>
+          在面板顶部输入关键词，或用 ⌘ K、Ctrl K、/ 打开搜索。按方向键选择，回车打开，Esc
+          关闭。可以找功能、物件、部件和已存的快照。试试输入「路由器背面」「抽屉」或「隐藏鼠标」。
+        </p>
+        <p>
+          将鼠标悬停在左侧按钮上查看用途。点抽屉图标，展开后可切换近景。按 H 切换眼前藏品的显隐，按 Esc
+          返回。中抽屉的摆件按可用空间缩放，仅作装饰。
+        </p>
+        <h3>路由器与接线</h3>
+        <p>
+          原 AP 位使用白色小米 AX3000T。按<a
+            href="https://www.mi.com/global/product/xiaomi-router-ax3000t/specs/"
+            >小米规格页</a
+          >和<a href="https://www.mi.com/tw/support/faq/details/KA-236214/">机身尺寸说明</a>建模。宽
+          225、深 172、机身高 51 mm，天线竖起总高 208.8
+          mm。外壳细节、接口间距与插头按照片近似。背面左数第一个网口示意接墙端，第四个预留给主机，可在「检查」开启。另接
+          DC 供电。
+        </p>
+        <h3>显隐与透视</h3>
+        <p>
+          点右上「显隐 → 点选隐藏」，再直接点画面里的物件。按住 Shift
+          点击或开启「细分部件」可以隐藏屏体、方形底座、玻璃、风扇或柜里的单本书。拖动仍可转动镜头，Esc
+          退出点选。已选中物件也可按 H 隐藏，再按一次恢复。
+        </p>
+        <p>
+          「新增」列出自己添加的物件，同款物件各有编号。拖动滑杆调节不透明度，点「已调整」集中查看隐藏或半透明的物件。父项隐藏时，子项也会消失。点击子项的眼睛可重新打开对应父项。默认可点穿不透明度不超过
+          26% 的物件。
+        </p>
+        <p>
+          隐藏保留位置和占地。设备接线默认随设备一起隐藏，取消「隐藏设备时一并隐藏接线」可单独查看走线。需要取消占地时点「移出房间」，在室内物件列表按加号放回。剖面视角会自动切开遮挡物，进「门口」视角可查看完整天花及四墙。
+        </p>
+        <h3>存取快照</h3>
+        <p>
+          顶部「存快照」记录全屋和书桌、物件位置、尺寸、显隐与当前镜头。点旁边「恢复」，可按缩略图或名称找回布局，点名称可以改名。恢复操作可撤销。一个文件可存
+          12 份快照。
+        </p>
+        <p>
+          快照优先保存在当前浏览器。更换浏览器或移动文件前，建议「导出快照」或「保存当前交互模型」。在「恢复
+          → 读取文件」中可载入导出的 JSON 或已保存布局的互动 HTML，读入后点对应行的「恢复」。
+        </p>
+        <h3>室内漫游</h3>
+        <p>
+          选择门口、入座、琴前或对墙视角，拖动转头。按住 W A S D 连续移动，Q 下降，E 上升，Shift
+          加速。松开停止。视点可以穿过家具。
+        </p>
+        <p>
+          右下「自动」可切换移动画质。连续移动时显示实测 FPS，自动模式以每秒 60
+          帧为目标调整绘图分辨率。若仍感到卡顿，选择「流畅」。静止时恢复清晰度。实际帧率受设备和浏览器影响。
+        </p>
+        <p>
+          「近看插座」进入屏后特写，可对比空面板、照片中的插头与改接插排后的摆法。点「正视标注」可读两组孔的中心距与斜孔相对竖直方向的角度。照片示意只显示大致体积。每片面板有一组两孔和一组三孔，插头能否同时插入需用实物确认。
+        </p>
+        <h3>昼夜与照明</h3>
+        <p>
+          搜索框旁的昼夜按钮可预览白天、黄昏或夜间。自动模式按照这台设备的本地时间切换，06:00
+          起白天，18:00 起黄昏，19:00
+          起夜间。页面只读设备时钟，不请求位置。夜间会自动开灯并切到暗色界面。
+        </p>
+        <p>
+          点灯泡可手动开关灯，优先级高于昼夜切换。要恢复联动，请点昼夜按钮，选择「恢复夜间自动开灯」。隐藏顶灯时光源也会隐藏。快照和下载的交互模型保留这两项模式，自动模式在恢复时重新读本地时间。
+        </p>
+        <h3>物件尺寸与支撑</h3>
+        <p>
+          从「摆放」选取物件，在「外形尺寸」拖动宽、深、高滑块，或输入数字。家具用厘米，电脑设备用毫米。点「恢复默认」只恢复当前物件的尺寸。墙柜初始锁定，需要先点锁形按钮。支持撤销与重做。物件较大时请在「检查」中核对重叠。
+        </p>
+        <p>
+          搜索「PS5」可近看数字版主机，切换正背面、显示接线或试换光驱版。数字版外壳按 80 × 216 × 358 mm
+          竖放，圆环底座另计约 8 mm 高。壳体曲线、支架和端口位置按外观估算。显示器采用代码绘制的 Windows
+          10 浅色桌面示意。
+        </p>
+        <h3>全屋编辑</h3>
+        <p>
+          「视频摆位」沿用视频里的家具位置，电脑已换成白色墨屿。「工学椅」把座椅移到屏幕正前方。「钢琴换墙」把
+          AP
+          放上对墙的壁板。「琴桌互换」把电脑位移向阳台，吊柜和墙插仍在原处。切换全屋预设会调整主要家具、隐藏额外添置的物件，保留房间尺寸和三组电脑桌布置。需要保留自己改的版本时，先点顶部「存快照」或下载交互模型。
+        </p>
+        <p>
+          全景和俯视可拖动物品，点选再按方向键微调。拖空白处旋转，按 Shift
+          拖动平移。顶灯、墙柜和小物件可在摆放列表中选中。墙柜初始锁定。
+        </p>
+        <p>
+          导出全屋剖面会切开入口墙、对墙和天花，便于看清内部。导出含四墙的全屋用于导入三维软件。保存 PNG
+          可带上当前模型的标尺和走线。「书桌」导出以桌边为局部坐标，需要完整家具和墙插时请在「全屋」导出。
+        </p>
+        <p>
+          用直尺点两个表面测三维直线距离。开门按 0–90° 扫过范围估算。后退距离按 1 cm
+          步长、家具最大外廓模拟。家具用可旋转的外包盒作粗略检查，可能误报空心部位，也可能漏报小五金、软装与实际通道。房间边界和未实测的尺寸均为估算。沿原书桌墙是长度
+          X，朝对墙是进深 Z。AP
+          位置可选凳面、桌面、置物板、墙面或吸顶，网口和供电性质待核实。模型不估算无线信号。
+        </p>
+        <h3>书桌设备与走线</h3>
+        <p>
+          拖空白位置旋转，右键拖动平移，滚轮或双指缩放。正面适合看高度，俯视适合调桌面，桌下视角适合调整机箱。点「腿位」可移除桌面，从上方看到侧板和托板。绿色区域按座位正对显示器预留，腿部宽度在「尺寸」中可调。红色小凳仅表示坐的位置。拖动机箱只会在当前放置面上移动，可在「摆放」中切换桌上、桌下或转向。
+        </p>
+        <p>
+          单击物品后用方向键移动，每次 1 cm。按住 Shift 每次移动 5
+          cm。可撤销或重做布局修改。「保存当前交互模型」会下载带当前尺寸和三个方案的新文件，原文件不会被修改。导出
+          GLB 用于其他三维软件，单位为米。
+        </p>
+        <h3>现场尺寸需要复核</h3>
+        <p>
+          书桌长 1500、深 500 mm，桌面离地约 760–770 mm（默认 765 mm），电钢琴按 1300 × 344 × 756
+          mm。桌面到吊柜底 500 mm，抽屉高 150 mm。暂按抽屉不含桌板计算，板厚暂估 18 mm，默认抽屉下净高
+          597 mm。可在「书桌 → 尺寸」改板厚或直接输入抽屉下的实际净高。屏幕后供电点中心离地暂估 945
+          mm。显示器为泰坦军团 P2710R2，按提供的屏体宽 614.3 mm、深 57.2 mm，底座 205 × 205 mm
+          建模。厂商标注整机高 450.9 mm、总深 218.5
+          mm。支架形状及接口的具体位置为示意。按视频估计，初始房间长 295 cm、深 230 cm，层高暂定 265
+          cm。门、窗帘、吊柜及插座位置均为估算。按现场反馈，当前钢琴不碰窗帘。模型将低处帘布和高处帘头分开计算，帘布最远离墙暂取
+          8 cm。两块五孔面板参照照片，插孔方向和孔距按 GB 1002—2024 图 2、图 4 的 10 A
+          图样模拟，二孔与三孔在面板上的相对位置暂估。单块面板按 86 mm 见方暂估。PS5 按保留处理。
+        </p>
+        <p>
+          双联插座固定在显示器后的墙固木板上。木板尺寸、供电点坐标、插排和过线位置均为示意，可在全屋「房间」中校正。桌下的线槽默认藏在抽屉与后墙之间，需核对实际背板、线槽厚度和抽屉净空。机箱外廓按厂家尺寸，内部硬件、接口、托板、琴罩和其他设备为简化模型。散热余量是布置建议，不代表厂家规定或已实测温度。抽屉按示意行程打开。
+        </p>
+        <h3>右立板开孔前先核对</h3>
+        <p>
+          在「侧孔」中，从右侧立板的前沿向后、从抽屉下沿向下定位孔心。可直接拖动护圈，点「连琴查看」检查外侧线夹，点「琴桌缝」看线材转弯的空间。选「侧板靠后」时，若转弯空间不足，可以模拟
+          7 cm 净缝，点「撤销」还原。琴罩前沿指琴身及琴罩离后墙最远处。桌边、立板和琴罩均要从实物量起。
+        </p>
+        <p>
+          右侧孔为方案试摆。模型默认右立板厚 20 mm，琴桌间可以理线，净缝暂按 6 cm
+          模拟，线束外弯和线夹占宽约 5
+          cm。默认侧孔靠后，另可切到琴前。转弯尺寸仅用于这张模型，实际依线材、护圈和插头而定。左墙、抽屉轨道、暗榫和紧固件的位置不能从视频里完整确认。
+        </p>
+        <p>
+          在「护圈与实测间隙」里能改开孔直径和护圈净径，还可下载实际净径的 A4
+          试穿纸样。以海蒂诗图册中的一款穿线盒为例，开孔 60 mm、内孔 51 mm，该款图示板厚至少 22
+          mm。切勿据此给估算厚度为 20 mm 的板直接选件。请以实物安装图核对，必要时选适合薄板的护边。
+        </p>
+        <p>
+          先断电拔线，移开钢琴和主机。用纸板检验最大插头和其他线能否逐根穿过，再让家具师傅核对立板受力、板材、滑轨和背面五金。条件不清楚时选
+          B，保留整板。图中尺寸不能直接用作施工定位。
+        </p>
+        <h3>摆好再通电</h3>
+        <p>
+          机箱前网面无遮挡，顶、背建议各留约 10–15 cm，顶排冷尤其要留空。PS5 两侧各留至少 10
+          cm，背部通风口保持畅通，按机型配支架。音箱向内微转，单元朝耳朵。调整座椅后让屏幕正对人，屏顶与眼齐平或略低。不要让饮料靠近主机或插排。
+        </p>
+        <p>
+          桌面电源用一只额定容量足够的合规接地插排，直接接墙插，避免串联和过载。接线前断电。插头不挤压，电源与信号线分开固定，抽屉拉到底再检查。走线孔须能通过插头并避开抽屉轨道。未确认结构前不用打孔。
+        </p>
+        <h3>可点击的参考资料</h3>
+        <div class="refs">
+          <a href="https://fong.azurewebsites.net/Travel-adapters/GB1002-2024.pdf#page=13"
+            >GB 1002—2024 · 图 2 与图 4</a
+          >
+          <a href="https://www.titanarmy.cn/product/media-p2710r2/">泰坦军团 · P2710R2 规格</a>
+          <a
+            href="https://blogs.windows.com/windows-insider/2018/11/14/announcing-windows-10-insider-preview-build-18282/"
+            >微软 · Windows 10 浅色主题</a
+          >
+          <a
+            href="https://catalog.hettich.com/General/TA_2025/en_DE/catalogs/TA_2025_en_DE/pdf/save/bk_1439.pdf"
+            >海蒂诗 · 圆形穿线盒图纸</a
+          ><a href="https://www.goldenfield.com.cn/ch/product/product2363.html">金河田 · 墨屿白色</a
+          ><a href="https://www.goldenfield.com.cn/upload/pic/2026827103312316.jpg">尺寸与接口</a>
+          <a href="https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/"
+            >PS5 Slim 机身规格</a
+          >
+          <a href="https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/"
+            >PS5 USB 接口</a
+          >
+          <a href="https://www.playstation.com/zh-hans-cn/support/hardware/ps5-console-noise/"
+            >PS5 通风</a
+          ><a href="https://www.playstation.com/zh-hans-hk/support/hardware/ps5-get-started-set-up/"
+            >竖放支架</a
+          >
+          <a href="https://www.playstation.com/zh-hans-cn/support/hardware/ps5-change-audio-output/"
+            >PS5 声音</a
+          >
+          <a href="https://www.asus.com/support/faq/1015182/">显示器音频示例</a>
+          <a href="https://www.edifier.com/int/global/p/computer-speakers/m60">M60 对箱尺寸</a
+          ><a href="https://www.edifier.com/p/wireless-speakers/mf200">MF200 条形音箱尺寸</a>
+          <a href="https://www.genelec.com/monitor-placement/">音箱摆位</a
+          ><a href="https://www.osha.gov/etools/computer-workstations/components/monitors">屏幕高度</a>
+          <a href="https://www.esfi.org/understanding-your-home-electrical-system/">线缆防挤压</a
+          ><a href="https://amr.hainan.gov.cn/zw/xfts/202603/t20260327_4050866.html">插排使用</a>
+        </div>
+      </section>
+    </dialog>
+    <script type="application/json" id="saved">
+      null
+    </script>
+    <!-- ROOM_SCRIPT -->
+  </body>
+</html>
