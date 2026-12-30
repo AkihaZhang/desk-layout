@@ -641,8 +641,18 @@ function index(ctx) {
     document.body.classList.contains('expanded') ? '还原侧栏' : '展开模型区',
     '视角',
     'Maximize2',
-    '放大 全屏 展开 还原面板',
+    '放大 展开 还原面板',
     action('expand'),
+  )
+  add('观赏模式', '顶部 · 只读浏览', 'ScanEye', '只读 浏览 观赏 隐藏编辑工具 观看 漫游 锁定布局', () =>
+    $('#viewToggle').click(),
+  )
+  add(
+    $('#fullscreenToggle').getAttribute('aria-label'),
+    '顶部 · 全屏',
+    'Maximize',
+    '全屏 fullscreen 退出全屏 铺满',
+    () => $('#fullscreenToggle').click(),
   )
   return list
 }
@@ -833,7 +843,8 @@ export function featureFind(ctx) {
   window.addEventListener(
     'keydown',
     e => {
-      if ($('#guide').open || e.isComposing || composing || e.keyCode === 229) return
+      if (ctx.get().viewing || $('#guide').open || e.isComposing || composing || e.keyCode === 229)
+        return
       const typing = e.target.matches?.('input,textarea,select,[contenteditable="true"]')
       if (
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') ||

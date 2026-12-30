@@ -1,0 +1,400 @@
+/* The mode controls share the header across both workspaces. On a phone
+   they sit beside the layout presets, leaving the 3D view unobstructed. */
+html:fullscreen,
+html:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+}
+.appbar .brand h1 {
+  white-space: nowrap;
+}
+#viewModes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-self: end;
+  flex: none;
+  white-space: nowrap;
+}
+#viewModes button {
+  color: var(--accent);
+  padding: 0 9px;
+  border: 1px solid var(--edge);
+  gap: 6px;
+  height: 36px;
+  font-size: 13px;
+}
+#viewModes button[aria-pressed='true'] {
+  color: var(--primary);
+  border-color: var(--slider);
+  background: var(--soft);
+}
+#viewModes #viewToggle[aria-pressed='true'] {
+  border-color: var(--solid);
+  color: #fff;
+  background: var(--solid);
+}
+#viewModes button:hover {
+  border-color: var(--primary);
+}
+#viewModes button svg {
+  width: 18px;
+  height: 18px;
+}
+body:not(.observing) .appbar {
+  grid-template-columns: auto auto minmax(max-content, 1fr) auto auto;
+  column-gap: clamp(7px, 0.9vw, 18px);
+}
+@media (max-width: 1480px) {
+  body:not(.observing) .appbar {
+    padding-inline: 15px;
+    gap: 10px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding-inline: 9px;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 9px;
+  }
+  body:not(.observing) .appbar .righttools .icon {
+    width: 30px;
+  }
+}
+@media (min-width: 1091px) and (max-width: 1265px),
+  (min-width: 681px) and (max-width: 734px),
+  (max-width: 474px) {
+  body:not(.observing) #viewModes button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  body:not(.observing) #viewModes button svg {
+    display: none;
+  }
+}
+@media (min-width: 1091px) and (max-width: 1210px) {
+  body:not(.observing) .appbar {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding-inline: 6px;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 7px;
+  }
+  body:not(.observing) .appbar .righttools .icon {
+    width: 27px;
+  }
+  body:not(.observing) .appbar .brand h1 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1090px) {
+  body:not(.observing) .appbar .brand {
+    display: none;
+  }
+  body:not(.observing) .appbar {
+    grid-template-columns: auto minmax(max-content, 1fr) auto auto;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  body:not(.observing) .appbar .schemebar {
+    justify-self: center;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding-inline: 6px;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 970px) {
+  body:not(.observing) .appbar {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  body:not(.observing) .appbar .righttools .icon {
+    width: 25px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding-inline: 4px;
+    font-size: 11.7px;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 4px;
+  }
+  body:not(.observing) #viewModes button {
+    padding: 0 6px;
+    height: 34px;
+  }
+}
+@media (min-width: 681px) and (max-width: 835px) {
+  body:not(.observing) .appbar .righttools .icon[data-action='guide'],
+  body:not(.observing) .appbar .righttools .primary svg,
+  body:not(.observing) .appbar #snapshotCount {
+    display: none;
+  }
+  body:not(.observing) .appbar .quickShots button {
+    padding-inline: 4px;
+  }
+  body:not(.observing) .appbar .righttools .icon {
+    width: 23px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding-inline: 3px;
+    gap: 2px;
+  }
+}
+@media (max-width: 775px) and (orientation: portrait), (max-width: 680px) {
+  body:not(.observing) .appbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    padding: 5px 8px 7px;
+    gap: 5px 6px;
+  }
+  body:not(.observing) .appbar .modebar {
+    grid-area: 1/1/2/2;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 7px;
+  }
+  body:not(.observing) .appbar .righttools {
+    grid-area: 1/2/2/4;
+  }
+  body:not(.observing) .appbar .schemebar {
+    grid-area: 2/1/3/3;
+    height: 38px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    padding: 0 2px;
+    min-height: 30px;
+    height: auto;
+    gap: 2px;
+  }
+  body:not(.observing) #viewModes {
+    grid-area: 2/3/3/4;
+    gap: 4px;
+  }
+  body:not(.observing) #viewModes button {
+    min-width: 35px;
+    height: 35px;
+  }
+}
+@media (min-width: 485px) and (max-width: 775px) and (orientation: portrait),
+  (min-width: 485px) and (max-width: 680px) {
+  body:not(.observing) .appbar .schemebar button {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 365px) {
+  body:not(.observing) .appbar {
+    padding-inline: 4px;
+    column-gap: 3px;
+  }
+  body:not(.observing) .appbar .modebar button {
+    padding-inline: 4px;
+  }
+  body:not(.observing) .appbar .schemebar button {
+    font-size: 11px;
+  }
+  body:not(.observing) .appbar .schemebar b {
+    font-size: 11px;
+  }
+  body:not(.observing) .appbar .righttools .icon {
+    width: 22px;
+  }
+  body:not(.observing) #viewModes {
+    gap: 2px;
+  }
+  body:not(.observing) #viewModes button {
+    min-width: 32px;
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+}
+
+/* Read-only. The clock and lamp are moved into the header without cloning
+   them. Existing view/furniture, visibility, lighting and zoom stay intact. */
+body.observing {
+  --head: 62px;
+}
+body.observing [inert],
+body.observing #homeLabels,
+body.observing #viewportLabels,
+body.observing #homeHint,
+body.observing #hint,
+body.observing #checkHint,
+body.observing #functionTip,
+body.observing #key {
+  display: none !important;
+}
+body.observing main {
+  display: block;
+  height: calc(100dvh - var(--head));
+}
+body.observing #stage {
+  width: 100%;
+  height: 100%;
+}
+body.observing .appbar {
+  display: flex;
+  flex-wrap: nowrap;
+  height: var(--head);
+  gap: 18px;
+  padding-inline: 20px;
+  justify-content: flex-start;
+}
+body.observing .brand {
+  display: flex;
+}
+body.observing .brand span {
+  display: none;
+}
+body.observing .brand h1 {
+  font-size: 17px;
+  white-space: nowrap;
+}
+body.observing .modebar {
+  margin: 0;
+}
+body.observing .appbar #skyTools {
+  margin: 0 0 0 auto;
+  gap: 6px;
+  position: relative;
+  inset: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.observing .appbar #skyTools > button {
+  flex: none;
+  border: 1px solid var(--edge);
+}
+body.observing .appbar #skyPanel {
+  top: calc(100% + 10px);
+  bottom: auto;
+  max-height: calc(100dvh - var(--head) - 12px);
+  overflow: auto;
+}
+body.observing:not(.in-house) #stage .views {
+  display: flex;
+}
+body.observing .zoom {
+  bottom: 16px;
+  right: 16px;
+  padding: 4px;
+  gap: 1px;
+}
+body.observing .zoom button {
+  display: inline-flex;
+  width: 34px;
+  height: 33px;
+  min-height: 33px;
+}
+body.observing #zoomvalue {
+  width: 50px;
+  font-size: 12px;
+}
+body.observing #view canvas {
+  cursor: grab;
+}
+@media (max-width: 910px) {
+  body.observing .appbar {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  body.observing .brand {
+    display: none;
+  }
+  body.observing .appbar #lampState {
+    display: none;
+  }
+  body.observing .appbar #skyTools > button,
+  body.observing #viewModes button {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 630px) {
+  body.observing {
+    --head: 52px;
+  }
+  body.observing .appbar {
+    justify-content: space-between;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  body.observing .appbar #skyTools,
+  body.observing .zoom {
+    position: fixed;
+    inset: auto auto max(10px, env(safe-area-inset-bottom)) 9px;
+    border-radius: 11px;
+    background: var(--floating);
+    padding: 3px;
+    box-shadow: 0 2px 10px #15272315;
+    gap: 1px;
+  }
+  body.observing .appbar #skyTools > button {
+    border: 0;
+    min-height: 32px;
+    height: 32px;
+    padding-inline: 5px;
+  }
+  body.observing .appbar #skyPanel {
+    top: auto;
+    left: 0;
+    bottom: calc(100% + 7px);
+    max-height: calc(100dvh - 120px);
+  }
+  body.observing .zoom {
+    left: auto;
+    right: 9px;
+  }
+  body.observing .zoom button {
+    width: 31px;
+    min-height: 32px;
+    height: 32px;
+  }
+  body.observing #zoomvalue {
+    width: 47px;
+  }
+  body.observing .appbar .modebar button {
+    padding: 0 8px;
+  }
+  body.observing .appbar #sceneTime > svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 366px) {
+  body.observing .appbar {
+    padding-inline: 5px;
+  }
+  body.observing .appbar .modebar button {
+    padding-inline: 5px;
+  }
+  body.observing #viewModes button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+  body.observing .appbar #skyTools > button {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  body.observing .zoom button {
+    width: 27px;
+  }
+  body.observing #zoomvalue {
+    width: 42px;
+  }
+}
+@media (max-height: 470px) {
+  body.observing {
+    --head: 48px;
+  }
+  body.observing .views,
+  body.observing .roomcams {
+    top: 7px;
+  }
+}

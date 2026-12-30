@@ -92,7 +92,7 @@ export function createHouse({
     h.active = home
     document.body.classList.toggle('in-house', home)
     press('[data-home]', e => (e.dataset.home === 'room') === home)
-    $('.brand span').textContent = home ? '全屋布局 · 3D' : '金河田 · 墨屿 白色'
+    $('.brand span').textContent = home ? '全屋布局 · 3D' : '书桌布局 · 3D'
     if (!home && g.noPiano && ['corner', 'gap'].includes(ui.view)) stage.view('angle')
     if (home && ['outlet', 'xiView', 'phonesView', 'psFront', 'psBack'].includes(ui.view))
       stage.view('angle')
@@ -176,6 +176,7 @@ export function createHouse({
   function refresh(reset = false) {
     const { r, h, g, s, ui } = get()
     if (!h.active) return
+    if (get().viewing) return paintUI()
     if (!r.o[h.selected]) {
       h.selected = 'seat'
       h.mark = false

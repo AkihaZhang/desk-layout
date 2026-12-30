@@ -204,4 +204,5 @@ export function bindSizeEditor({ get, stage, house, remember, paintUI, message }
     finalize(key, device)
     message(objectLabel(ctx, key) + '已恢复默认尺寸')
   })
+  return { commit }
 }

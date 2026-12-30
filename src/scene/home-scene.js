@@ -276,7 +276,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
     const { r, g, s, ui } = get()
     disposeTree(root)
     roomCables = deskCables = null
-    root = group(scene, '墨屿书房')
+    root = group(scene, '桌面布局规划')
     items = {}
     targets = []
     env = shell(root, r)
@@ -532,6 +532,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
     const zEl = document.getElementById('zoomvalue'),
       z = Math.round(camera.zoom * 100) + '%'
     if (zEl.textContent !== z) zEl.textContent = z
+    if (get().viewing) return
     annotateHome({ overlay, host, camera, r, g, s, h, ui, checks, anchors, hover, drag, hot, clean })
   }
   function zoom(f) {
@@ -604,10 +605,10 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
   }
   function down(e) {
     if (!active || drag || e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || !e.isPrimary) return
-    const { r, h } = get(),
+    const { r, h, viewing } = get(),
       brush = document.body.classList.contains('hide-pick')
-    if (brush && camera === ortho) return
-    if (modeMeasure() && !brush) {
+    if ((viewing || brush) && camera === ortho) return
+    if (!viewing && modeMeasure() && !brush) {
       const t = hit(e, true)
       if (t) {
         if (anchors.length > 1) anchors = []
@@ -619,7 +620,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
       }
       return
     }
-    const t = brush ? null : hit(e),
+    const t = viewing || brush ? null : hit(e),
       o = r.o[t?.id],
       look = camera === persp || h.tool === 'orbit'
     if (look && camera === ortho) return
@@ -711,7 +712,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
       actions.moving?.(d.k)
       return
     }
-    if (drag || e.pointerType !== 'mouse' || e.buttons) return
+    if (get().viewing || drag || e.pointerType !== 'mouse' || e.buttons) return
     if (document.body.classList.contains('hide-pick')) {
       if (hot) {
         hot = null
@@ -865,6 +866,11 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
   }
   return {
     enable,
+    endGesture() {
+      if (drag) up({ pointerId: drag.id })
+      hot = hover = null
+      nav.stop()
+    },
     view,
     layerAt,
     zoom,

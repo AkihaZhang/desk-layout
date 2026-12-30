@@ -546,7 +546,7 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
     },
     true,
   )
-  return { render, open, badge, opened, set, preset }
+  return { render, open, badge, opened, set, preset, stopPicking: () => setBrush(false) }
 }
 
 export function equipmentPanel(r, s) {

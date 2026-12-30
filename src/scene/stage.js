@@ -49,7 +49,7 @@ export function setup(get, callbacks) {
   })
   const cv = renderer.domElement
   const motion = motionBudget(renderer, host, get, invalidate)
-  cv.setAttribute('aria-label', '书房交互模型。拖动物品，拖空白旋转。可在摆放面板用数字定位。')
+  cv.setAttribute('aria-label', '桌面布局交互模型。拖动物品，拖空白旋转。可在摆放面板用数字定位。')
   cv.tabIndex = 0
   host.append(cv)
   renderer.outputColorSpace = T.SRGBColorSpace
@@ -57,7 +57,7 @@ export function setup(get, callbacks) {
   renderer.shadowMap.type = T.PCFSoftShadowMap
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   const scene = new T.Scene(),
-    root = group(scene, '书房'),
+    root = group(scene, '桌面布局规划'),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.5, 1800)
   const controls = new OrbitControls(camera, cv)
   controls.minZoom = 0.34
@@ -260,7 +260,7 @@ export function setup(get, callbacks) {
     }
     const { s, g, ui } = get(),
       id = ui.selected
-    if (drag?.bore || !(ui.mark || hot || drag) || !objects[id]) return
+    if (get().viewing || drag?.bore || !(ui.mark || hot || drag) || !objects[id]) return
     let key = drag?.id || hot || id
     if (!visible(s, key)) return
     const b = bounds(s, g, key),
@@ -495,6 +495,7 @@ export function setup(get, callbacks) {
     const zEl = document.getElementById('zoomvalue'),
       zoom = Math.round(camera.zoom * 100) + '%'
     if (zEl.textContent !== zoom) zEl.textContent = zoom
+    if (get().viewing) return
     if (close && ui.socketMeasure && variant === 'empty' && level(r, 'outlet') > 0) socketDimensions()
     else if (close || inspectPS || (!level(r, 'wires') && !ui.measure) || hiddenAll(r))
       overlay.innerHTML = ''
@@ -1010,7 +1011,7 @@ export function setup(get, callbacks) {
     return any || Math.hypot(hit.z - b.z, hit.y - b.y) < b.outer + 1 ? hit : null
   }
   function down(e) {
-    if (world?.active) return
+    if (world?.active || get().viewing) return
     if (e.button !== 0 || e.altKey || e.shiftKey || e.ctrlKey || e.metaKey || drag || !e.isPrimary)
       return
     if (
@@ -1061,7 +1062,7 @@ export function setup(get, callbacks) {
     invalidate()
   }
   function move(e) {
-    if (world?.active) return
+    if (world?.active || get().viewing) return
     if (drag && e.pointerId === drag.pointer) {
       const { g, s } = get()
       const dx = e.clientX - drag.start[0],
@@ -1312,6 +1313,18 @@ export function setup(get, callbacks) {
     collectibleSize: () => env?.drawers?.getObjectByName('RX-105 Ξ · 静态摆件')?.userData.dimensions,
     attach,
     activate,
+    reflow() {
+      motion.size(motion.active)
+      resize()
+      invalidate()
+    },
+    endGesture() {
+      if (drag) up({ pointerId: drag.pointer })
+      world.endGesture()
+      hot = null
+      cv.style.cursor = 'grab'
+      overlay.replaceChildren()
+    },
     layerAt,
     thumbnail,
     motion,

@@ -6,13 +6,13 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="在三维书房中摆放电脑、电钢琴和家具，校正实测尺寸，检查接线与空间余量，保存自己的方案。"
+      content="在三维房间中摆放电脑、电钢琴和家具，校正实测尺寸，检查接线与空间余量，保存自己的方案。"
     />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23126a5d'/%3E%3Cpath d='M20 6 32 13v14l-12 7-12-7V13zM8 13l12 7 12-7M20 20v14' stroke='white' fill='none' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <title>墨屿书房 · 全屋布局 3D</title>
+    <title>桌面布局规划</title>
     <!-- ROOM_STYLES -->
   </head>
   <body class="in-house">
@@ -22,7 +22,7 @@
           <i data-i="Box"></i>
         </button>
         <div>
-          <h1>墨屿书房</h1>
+          <h1>桌面布局规划</h1>
           <span>全屋布局 · 3D</span>
         </div>
       </div>
@@ -96,9 +96,22 @@
           <button data-action="snap"><i data-i="Camera"></i>保存当前视角 <small>PNG</small></button>
         </div>
       </div>
+      <div id="viewModes" role="group" aria-label="浏览方式">
+        <button
+          id="viewToggle"
+          aria-label="观赏模式"
+          title="观赏模式 · 只浏览，不编辑物品"
+          aria-pressed="false"
+        >
+          <i data-i="ScanEye"></i><span>观赏模式</span>
+        </button>
+        <button id="fullscreenToggle" aria-label="全屏" title="全屏" aria-pressed="false">
+          <i data-i="Maximize"></i><span>全屏</span>
+        </button>
+      </div>
     </header>
     <main>
-      <section id="stage" aria-label="三维书房模型">
+      <section id="stage" aria-label="三维房间模型">
         <div id="view"></div>
         <div id="viewportLabels"></div>
         <canvas id="homeLabels" class="house-only" aria-hidden="true"></canvas>
@@ -303,6 +316,12 @@
         <button class="icon" data-action="close" aria-label="关闭"><i data-i="X"></i></button>
       </div>
       <section>
+        <h3>全屏和观赏模式</h3>
+        <p>
+          顶部「全屏」切换浏览器全屏，按 Esc
+          退出。点「观赏模式」可收起编辑工具，拖动物体也只会转动视角。仍可切换全屋与书桌、选择镜头、缩放和调灯。在门口、入座等室内视角可按
+          W A S D 漫游，Q / E 升降。点「返回编辑」继续摆放。
+        </p>
         <h3>功能搜索与提示</h3>
         <p>
           在面板顶部输入关键词，或用 ⌘ K、Ctrl K、/ 打开搜索。按方向键选择，回车打开，Esc

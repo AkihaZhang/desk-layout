@@ -27,7 +27,7 @@ if (dev) {
 }
 const server = createServer((req, res) => {
   const path = new URL(req.url, 'http://127.0.0.1').pathname
-  if (!['/', '/index.html', '/moyu-room/', '/moyu-room/index.html'].includes(path)) {
+  if (!['/', '/index.html', '/desk-layout/', '/desk-layout/index.html'].includes(path)) {
     res.writeHead(path === '/favicon.ico' ? 204 : 404)
     res.end()
     return
@@ -36,5 +36,5 @@ const server = createServer((req, res) => {
   res.end(req.method === 'HEAD' ? undefined : content)
 })
 server.listen(port, '127.0.0.1', () =>
-  console.log('墨屿书房 · http://127.0.0.1:' + server.address().port + '/'),
+  console.log('桌面布局规划 · http://127.0.0.1:' + server.address().port + '/'),
 )

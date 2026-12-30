@@ -3,6 +3,8 @@ import { variants, fixedItems } from '../model/space.js'
 
 const $ = q => document.querySelector(q)
 const limit = 12
+const fileFormat = 'desk-layout/snapshots-1'
+const readableFormats = new Set([fileFormat, 'moyu-room-layouts/1'])
 const places = { video: '视频摆位', ergo: '工学椅', wall: '钢琴换墙', swap: '琴桌互换' }
 const views = {
   psFront: '主机正面',
@@ -106,7 +108,23 @@ export function snapshots({
   // Keep different downloaded copies independent, including intentional removal
   // of their last saved snapshot. Never overwrite the user's HTML on disk.
   const initialIds = bookmarks.map(m => m.id || m.name).join('|')
-  const key = 'moyu-room-snapshots-3:' + location.pathname + (initialIds ? '#' + initialIds : '')
+  const suffix = initialIds ? '#' + initialIds : ''
+  const key = 'desk-layout-snapshots-3:' + location.pathname + suffix
+  // The old and new Pages paths share an origin. Read the previous key once,
+  // and leave it intact. An empty array in the new key is intentional.
+  function readLocal() {
+    let raw = localStorage.getItem(key)
+    if (raw !== null) return { raw, legacy: false }
+    const paths = new Set([
+      location.pathname,
+      location.pathname.replace(/^\/desk-layout\//, '/moyu-room/'),
+    ])
+    for (const path of paths) {
+      raw = localStorage.getItem('moyu-room-snapshots-3:' + path + suffix)
+      if (raw !== null) return { raw, legacy: true }
+    }
+    return { raw: null, legacy: false }
+  }
   let local = true,
     confirm = '',
     renaming = '',
@@ -120,12 +138,14 @@ export function snapshots({
     }
   }
   try {
-    const saved = JSON.parse(localStorage.getItem(key) || 'null')
+    const { raw, legacy } = readLocal()
+    const saved = JSON.parse(raw || 'null')
     if (Array.isArray(saved)) {
       const rows = saved.slice(-limit).map(normalize)
       // A downloaded project includes a portable copy, and may also have newer
       // edits in this browser. The on-disk copy always exists as a backup.
       bookmarks.splice(0, bookmarks.length, ...rows)
+      if (legacy) rememberLocal()
     }
   } catch {
     local = false
@@ -279,10 +299,11 @@ export function snapshots({
     try {
       if (f.size > 5500000) throw Error()
       const raw = await f.text()
+      if (get().viewing) return
       // Read only the application's inert JSON payload, never parse HTML as a document.
       const match = raw.match(/<script type="application\/json" id="saved">([\s\S]*?)<\/script>/)
       const pack = JSON.parse(match ? match[1] : raw)
-      let list = pack?.format === 'moyu-room-layouts/1' ? pack.bookmarks : null
+      let list = readableFormats.has(pack?.format) ? pack.bookmarks : null
       if (!list && pack?.r && pack?.plans) {
         const { r, g, plans, which, ui, h, roomCamera, camera } = pack
         const coming = pack.bookmarks || []
@@ -349,8 +370,8 @@ export function snapshots({
       return
     }
     if (op === 'download') {
-      const data = JSON.stringify({ format: 'moyu-room-layouts/1', bookmarks })
-      saveData(new Blob([data], { type: 'application/json' }), 'json', '墨屿书房-布局快照')
+      const data = JSON.stringify({ format: fileFormat, bookmarks })
+      saveData(new Blob([data], { type: 'application/json' }), 'json', '桌面布局规划-布局快照')
       message('快照已打包，可在「恢复」中读取')
       return
     }

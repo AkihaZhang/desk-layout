@@ -16,7 +16,7 @@ export function fitPaper(g) {
     { length: 11 },
     (_, i) => '<text text-anchor="middle" x="' + (17 + i * 10) + '" y="59">' + 10 * i + '</text>',
   ).join('')
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书房布局 · 护圈净口试穿纸样 ${clear} mm</title>
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>桌面布局规划 · 护圈净口试穿纸样 ${clear} mm</title>
  <style>
  @page{size:210mm 297mm;margin:0}
  *{box-sizing:border-box}body{margin:0;background:#e8eeec;color:#203735;font:15px system-ui,sans-serif}
@@ -29,7 +29,7 @@ export function fitPaper(g) {
  <svg role="img" aria-label="护圈净径试穿纸样，净径 ${clear} 毫米" width="210mm" height="297mm" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">
  <rect width="210" height="297" fill="white"/>
  <path stroke="#10675a" stroke-width=".8" d="M15 15 H195"/>
- <g fill="#10675a" font-size="3.7" font-weight="600"><text x="15" y="23">墨屿书房　 /　 右侧立板</text><text x="195" y="23" text-anchor="end">A4　 ·　 1 ∶ 1</text></g>
+ <g fill="#10675a" font-size="3.7" font-weight="600"><text x="15" y="23">桌面布局规划　 /　 右侧立板</text><text x="195" y="23" text-anchor="end">A4　 ·　 1 ∶ 1</text></g>
  <text x="15" y="37" font-size="8.1" font-weight="700">护圈净口试穿纸样</text>
  <text x="195" y="36" font-weight="600" text-anchor="end" fill="#a04a19">仅供试穿，不能用于钻孔定位</text>
  <text x="15" y="46">先用直尺检查下方标尺。起点到终点应为 100 mm，长度不符请重新打印。</text>

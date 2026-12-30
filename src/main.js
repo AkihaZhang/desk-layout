@@ -1,4 +1,5 @@
 import { monitorDims, displayFields, editDimension } from './model/measurements.js'
+import { bindViewModes, isViewing } from './ui/view-modes.js'
 import { bindSizeEditor } from './ui/size-ui.js'
 import { resolveLight } from './model/daylight.js'
 import { skyControls } from './ui/sky-ui.js'
@@ -69,7 +70,7 @@ let r = saved?.r || initialRoom(g),
 resolveLight(r)
 upgradeAP(r)
 syncGeometry(r, g)
-const get = () => ({ s, g, ui, focusWire, r, h, plans, which })
+const get = () => ({ s, g, ui, focusWire, r, h, plans, which, viewing: isViewing() })
 function worldData(data) {
   if (!data) return copy({ r, g, plans, which, ui })
   const v = copy(data)
@@ -145,6 +146,12 @@ function recall(from, to) {
   applyFrame(from.pop())
 }
 function paintUI(resetScroll = false) {
+  if (isViewing()) {
+    press('[data-camera]', b => b.dataset.camera === ui.view)
+    press('[data-look]', b => b.dataset.look === h.cam)
+    document.body.classList.toggle('inside', h.active && house.world.inside)
+    return
+  }
   const { layout, sizing, drawerInfo, socketInfo, wireContent } = deskPanels(get(), stage)
   sky?.draw()
   r.audioDevice = s.audio === 'bar' ? 'bar' : 'right'
@@ -324,7 +331,7 @@ function setTab(t) {
   stage.drawWires()
   paintUI(true)
 }
-function saveData(data, suffix, baseName = '书房布局') {
+function saveData(data, suffix, baseName = '桌面布局规划') {
   const a = document.createElement('a'),
     url = URL.createObjectURL(data)
   a.href = url
@@ -350,7 +357,7 @@ function saveHtml() {
     /(<script type="application\/json" id="saved">).*?(<\/script>)/s,
     (m, a, b) => a + sd + b,
   )
-  saveData(new Blob([file], { type: 'text/html;charset=utf-8' }), 'html', '墨屿书房-全屋互动3D')
+  saveData(new Blob([file], { type: 'text/html;charset=utf-8' }), 'html', '桌面布局规划-全屋互动3D')
 }
 
 function setMenu(val) {
@@ -367,6 +374,7 @@ function resizeArea() {
   b.setAttribute('aria-label', b.title)
 }
 async function run(a) {
+  if (isViewing() && !['plus', 'minus', 'recenter'].includes(a)) return
   if (a === 'psFront' || a === 'psBack') {
     if (layers.opened()) layers.open(false)
     if (!s.ps || !level(r, 'ps')) {
@@ -579,12 +587,12 @@ async function run(a) {
         h.active
           ? model
             ? closed
-              ? '墨屿书房-全屋四墙'
-              : '墨屿书房-全屋剖面'
+              ? '桌面布局规划-全屋四墙'
+              : '桌面布局规划-全屋剖面'
             : '全屋视角'
           : model
-            ? '白色墨屿'
-            : '书房视角',
+            ? '桌面布局规划-书桌'
+            : '桌面布局规划-视角',
       )
       message('已生成 ' + (model ? 'GLB 模型' : 'PNG 快照'))
     } catch (e) {
@@ -742,7 +750,7 @@ document.addEventListener('click', e => {
     return
   }
   if (camera) {
-    if (camera === 'floor') {
+    if (!isViewing() && camera === 'floor') {
       ui.selected = 'pc'
       if (ui.tab === 'wiring') setTab('layout')
     }
@@ -821,6 +829,10 @@ document.addEventListener('change', e => {
 })
 document.addEventListener('keydown', e => {
   if ($('#guide').open) return
+  if (isViewing()) {
+    if (h.active && !e.altKey && !e.ctrlKey && !e.metaKey && house.world.walk(e)) e.preventDefault()
+    return
+  }
   if (e.key === 'Escape') {
     if (!h.active && ui.view === 'outlet') {
       run('endOutlet')
@@ -953,7 +965,9 @@ try {
   })
   sky = skyControls({
     get,
-    remember,
+    remember: () => {
+      if (!isViewing()) remember()
+    },
     refresh: changed => {
       if (changed) {
         house.world.dirty()
@@ -981,7 +995,28 @@ try {
     choose,
     icons,
   })
-  bindSizeEditor({ get, stage, house, remember, paintUI, message })
+  const sizeEditor = bindSizeEditor({ get, stage, house, remember, paintUI, message })
+  bindViewModes({
+    stage,
+    message,
+    prepare() {
+      sizeEditor.commit()
+      layers.stopPicking()
+      shots.open(false)
+      setMenu(false)
+      stage.endGesture()
+      $('#toast').hidden = true
+    },
+    refresh() {
+      house.world.stopWalk()
+      stage.selectedBounds()
+      paintUI()
+    },
+    expand() {
+      resizeArea()
+      paintUI()
+    },
+  })
   enableHints()
   document.body.dataset.ready = 'true'
 } catch (e) {

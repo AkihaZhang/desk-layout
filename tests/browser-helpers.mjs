@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -13,12 +13,15 @@ export const url = process.env.ROOM_URL || pathToFileURL(resolve('dist/index.htm
 export async function exercise(callback, { deviceScaleFactor = 1 } = {}) {
   const hardware = process.platform === 'darwin' && !process.env.CI
   const installed = hardware && existsSync('/Applications/Google Chrome.app')
-  const browser = await chromium.launch({
-    channel: process.env.ROOM_BROWSER || (installed ? 'chrome' : undefined),
-    args: hardware
-      ? ['--enable-gpu', '--use-angle=metal']
-      : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-  })
+  const useWebKit = process.env.ROOM_BROWSER === 'webkit'
+  const browser = useWebKit
+    ? await webkit.launch()
+    : await chromium.launch({
+        channel: process.env.ROOM_BROWSER || (installed ? 'chrome' : undefined),
+        args: hardware
+          ? ['--enable-gpu', '--use-angle=metal']
+          : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+      })
   try {
     await mkdir(results, { recursive: true })
     const page = await browser.newPage({
@@ -96,7 +99,7 @@ export async function exercise(callback, { deviceScaleFactor = 1 } = {}) {
       return file
     }
     await ready()
-    console.log('Testing', url, 'in Chromium', browser.version())
+    console.log('Testing', url, useWebKit ? 'in WebKit' : 'in Chromium', browser.version())
     await callback({
       page,
       first,
