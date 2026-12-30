@@ -1,8 +1,18 @@
 # 桌面布局规划
 
-**[打开在线 3D 规划器](https://akihazhang.github.io/moyu-room/)**　·　[维护指南](AGENTS.md)　·　[部署记录](https://github.com/AkihaZhang/moyu-room/actions)
+**[在线编辑布局](https://akihazhang.github.io/desk-layout/)**　·　**[直接观赏](https://akihazhang.github.io/desk-layout/?mode=view)**　·　[维护指南](AGENTS.md)　·　[部署记录](https://github.com/AkihaZhang/desk-layout/actions)
 
 用自己的房间试摆一台电脑。可以在全屋里移动桌椅和电钢琴，也可以进入书桌近景，看看机箱放在哪里、接线怎么走、抽屉拉开会不会挡住东西。页面直接在浏览器运行，支持保存一份带当前布局的离线 HTML。
+
+[![桌面布局规划的全屋视角与物件面板](docs/preview.jpg)](https://akihazhang.github.io/desk-layout/)
+
+## 全屏和观赏
+
+顶部的两个按钮可以单独使用，也可以一起用。
+
+- **全屏**保留当前工具和镜头。点「退出全屏」或按 `Esc` 退出，画布和界面会跟着窗口重排。浏览器无法提供系统全屏时，页面会提示并改用页内铺满。
+- **观赏模式**收起编辑工具。拖动物品只会转动视角，尺寸、位置、显隐、增删和编辑快捷键都暂停。可以切换全屋与书桌、漫游、缩放、选预设视角或调节灯光。点「返回编辑」即可继续摆放。
+- 收藏[观赏入口](https://akihazhang.github.io/desk-layout/?mode=view)可以每次直接浏览。页面不会自行申请全屏。观赏模式用于防止误操作，访问者可以自行返回编辑。改动只影响自己的本地副本。
 
 ## 第一次使用
 
@@ -53,12 +63,14 @@ npm run preview
 ```sh
 npx playwright install chromium
 npm run test:browser
+npm run test:view
+npm run test:snapshots
 npm run test:scene
 npm run test:perf
 ```
 
-交互测试检查预设、灯光、快照、尺寸和移动端布局。场景测试下载网页导出的 GLB，逐层应用变换并核对墙板、插座与主机外壳。性能测试统计室内走动加转向时 WebGL 实际绘制的帧数。60 FPS 是目标，结果受设备、浏览器和显示器影响。macOS 默认优先使用已安装的 Chrome。测试产物只写入 `test-results/`。
+交互测试检查预设、灯光、快照、尺寸和移动端布局。`test:view` 进出真实全屏，对比观赏前后导出的物体数据，并检查横竖屏及窄屏布局。`test:snapshots` 验证旧网址的快照迁移和 JSON 兼容。安装 Playwright WebKit 后可用 `ROOM_BROWSER=webkit npm run test:view` 复测。场景测试下载网页导出的 GLB，逐层应用变换并核对墙板、插座与主机外壳。性能测试统计室内走动加转向时 WebGL 实际绘制的帧数。60 FPS 是目标，结果受设备、浏览器和显示器影响。macOS 默认优先使用已安装的 Chrome。测试产物只写入 `test-results/`。
 
 ## 发布与数据
 
-`main` 分支每次推送触发 [GitHub Actions](.github/workflows/pages.yml) 检查和部署，Pages 只接收 `dist/`。项目无后端。快照默认只在当前浏览器本地保存，换设备或换网址前请导出 JSON 或保存交互 HTML。公开源码和发布包不包含拍摄视频、个人快照或本机路径。
+`main` 分支每次推送触发 [GitHub Actions](.github/workflows/pages.yml) 检查和部署，Pages 只接收 `dist/`。项目无后端。快照默认只在当前浏览器本地保存。在同一浏览器、同一用户配置中打开新版 Pages，会首次尝试读取旧网址的布局快照，保留原数据。跨设备或从旧离线文件迁移时，在「读取 / 恢复」中导入旧 JSON 或保存过的交互 HTML。公开源码和发布包不包含拍摄视频、个人快照或本机路径。

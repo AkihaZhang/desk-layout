@@ -1,6 +1,6 @@
 # 桌面布局规划维护指南
 
-这是一个自用的 3D 布局编辑器，使用中文界面。保留单文件离线运行能力。在线入口在 [README](README.md)。重构时同时检查全屋、书桌和下载后重新打开的副本。
+这是一个自用的 3D 布局编辑器，使用中文界面。保留单文件离线运行能力。[在线编辑](https://akihazhang.github.io/desk-layout/)和[观赏入口](https://akihazhang.github.io/desk-layout/?mode=view)使用同一份构建。应用和导出以「桌面布局规划」命名，机箱型号只用于机箱。重构时同时检查全屋、书桌和下载后重新打开的副本。
 
 ## 源码地图
 
@@ -25,6 +25,7 @@
 | `src/ui/size-ui.js`、`layer-ui.js`、`sky-ui.js`                             | 实时尺寸、图层交互、时段与开关灯                                   |
 | `src/ui/feature-find.js`、`hints.js`、`icons.js`                            | 搜索索引、键盘导航、悬停说明和按需图标                             |
 | `src/ui/snapshots.js`、`trial.js`                                           | 快照导入导出和离线开孔试穿纸样                                     |
+| `src/ui/view-modes.js`、`src/styles/view-modes.css`                         | 观赏状态、编辑保护、灯光工具位置、全屏和窄屏适配                   |
 | `src/styles/index.css`                                                      | 样式入口。按功能分文件，主题色在 `theme.css`                       |
 | `scripts/`、`tests/`、`.github/workflows/pages.yml`                         | 构建、开发服务器、回归测试与 GitHub Pages 发布                     |
 
@@ -54,6 +55,13 @@
 - 修改前调用 `remember()`。几何改变时重建必要物体，移动时优先同步变换。更新面板时保留滚动位置、输入焦点和正在拖动的滑块。
 - JSON 导入要保留校验和长度限制。旧版 HTML 只读取 `#saved` 的 JSON，禁止运行导入内容。不要把用户的视频、原始图片、浏览器存储、实测记录或本机导出物提交到公开仓库。
 
+### 全屏、观赏和快照兼容
+
+- 浏览器全屏与只读浏览相互独立。按钮调用根元素的 Fullscreen API，状态读取实际全屏元素并监听 `fullscreenchange`。适配 WebKit 和拒绝全屏的浏览器。进入、退出、旋转和改变窗口宽度后，按 `#view` 的实际像素尺寸更新绘图缓冲和相机。勿用 CSS 拉伸画布。
+- `?mode=view` 只决定首次打开的模式。用 `get().viewing` 检查当前状态，避免把观赏或全屏写入快照。新编辑控件放在 `editorAreas` 已覆盖的容器里，其他入口需一并设为 `inert` 并收起。仅允许浏览动作进入 `allowed`。不要把整个面板列入允许范围。
+- 新快捷键、拾取、拖动、延迟回调和浮层要检查只读状态。进入时结束尺寸和拖动手势，停用点选隐藏。保留透视视角转头、键盘漫游和正交相机轨道控制。共用 `#skyTools`，避免监听器重复注册。单测之外还要对比两种工作区导出的物件数据。
+- 快照按页面路径和已内嵌快照的标识区分。只有新键不存在才读旧键，空数组代表用户主动删空。保持旧版文件格式兼容，禁止批量扫描或清理同一来源下的其他本地存储。旧版路径和标识只用于迁移与回归测试。
+
 ## 本地与部署
 
 推荐 Node.js 24。首次执行 `npm ci`，`npm run dev` 监听源文件，`npm run preview` 提供已构建的页面。服务器只监听回环地址，默认 4173。源码修改后执行下列检查。
@@ -63,11 +71,13 @@ npm run format
 npm run check
 npx playwright install chromium
 npm run test:browser
+npm run test:view
+npm run test:snapshots
 npm run test:scene
 npm run test:perf
 ```
 
 - `npm run check` 包含格式、模型单元测试和生产构建。构建将样式、代码和依赖声明写入 `dist/index.html`。保留模板中的两个打包标记及 `#saved`。构建产物不进 Git。
-- 使用 `ROOM_URL` 覆盖测试地址，`ROOM_RESULTS` 指定截图和导出目录。macOS 默认优先使用 Chrome，其他环境可安装 Playwright Chromium。软件渲染和硬件帧率应分开报告。性能测试可选环境变量 `MIN_FPS`。
-- 推送 `main` 触发 Pages，PR 只构建检查。首次部署将仓库的 Pages Source 设成 GitHub Actions。检查 Actions 中的 build 和 deploy，再确认线上 HTML 的内容与本地构建一致。对线上地址重新执行浏览器和几何测试。遇到缓存延迟，核对已部署提交和响应内容。
+- 使用 `ROOM_URL` 覆盖测试地址，`ROOM_RESULTS` 指定截图和导出目录。macOS 默认优先使用 Chrome，其他环境可安装 Playwright Chromium。可用 `npx playwright install webkit` 和 `ROOM_BROWSER=webkit npm run test:view` 检查另一种浏览器引擎。软件渲染和硬件帧率应分开报告。性能测试可选环境变量 `MIN_FPS`。
+- 推送 `main` 触发 Pages，PR 只构建检查。首次部署将仓库的 Pages Source 设成 GitHub Actions。检查 Actions 中的 build 和 deploy，再确认线上 HTML 的内容与本地构建一致。对线上地址重新执行浏览器、观赏、快照迁移和几何测试。遇到缓存延迟，核对已部署提交和响应内容。
 - 可手动复测四套房间预设、三套桌面布局、门口走动、左右抽屉、透明图层、灯光优先级、窄屏布局和快照跨版本恢复。入口链接、操作说明或存储格式变化时同步 README 与页面帮助。
