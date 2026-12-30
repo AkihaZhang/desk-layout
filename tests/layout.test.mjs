@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { dimensions, initialAll, info, size, visible, deviceScale, bounds } from '../src/model/state.js'
+import { dimensions, initialAll, info, size, deviceScale, bounds } from '../src/model/state.js'
 import {
   initialRoom,
   syncGeometry,
@@ -9,7 +9,6 @@ import {
   item,
   moveItem,
   follow,
-  rotateItem,
   localToRoom,
   roomToLocal,
   upgradeAP,

@@ -1,6 +1,6 @@
 import { itemName, objectLayers, level, smallLabels, equipment } from '../model/layers.js'
 import { idNames, variants, optionsFor, type } from '../model/space.js'
-import { iconsBy, listKinds } from './house-ui.js'
+import { iconsBy, listKinds } from './house-panels.js'
 
 const $ = s => document.querySelector(s)
 const norm = s =>

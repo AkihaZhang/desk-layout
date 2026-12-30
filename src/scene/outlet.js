@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { PI, group, make, box, pack, pipe, cyl, roundel, part, trim, surface } from './parts.js'
+import { PI, group, make, box, pack, pipe, cyl, roundel, part, surface } from './parts.js'
 
 const gold = make('#b19a7a', { metalness: 0.33, roughness: 0.39 }),
   satin = make('#c5af8d', { roughness: 0.45, metalness: 0.29 }),

@@ -1,7 +1,7 @@
 import { V } from './parts.js'
 import { smoothed } from './wires.js'
-import { clamp, round } from '../model/state.js'
-import { socketPosition, localToRoom, roomToLocal, rad } from '../model/space.js'
+import { clamp } from '../model/state.js'
+import { socketPosition, localToRoom } from '../model/space.js'
 import { deviceScale } from '../model/state.js'
 
 const addV = (p, q) => p.map((v, i) => v + q[i])

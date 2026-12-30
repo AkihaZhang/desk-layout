@@ -6,27 +6,22 @@ import {
   make,
   mat,
   meshMat,
-  canvasTexture,
   group,
   pack,
   patch,
   part,
   box,
-  ball,
   cyl,
   roundel,
   pipe,
   surface,
   seeded,
-  black,
   edgeb,
   ivory,
-  darker,
   trim,
   linen,
-  silver,
 } from './parts.js'
-import { variants, type, label, chair } from '../model/space.js'
+import { variants, label, chair } from '../model/space.js'
 
 const cherry = make('#cc2d30', { roughness: 0.32 }),
   lip = make('#ea4141', { roughness: 0.35 })

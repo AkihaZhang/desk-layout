@@ -6,7 +6,6 @@ import {
   meshMat,
   panorama,
   group,
-  part,
   box,
   panel,
   cyl,

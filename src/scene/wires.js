@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { deviceScale, base, COLORS, clamp, round, boreGeometry } from '../model/state.js'
-import { V, group, pack, box, part, release } from './parts.js'
+import { deviceScale, base, COLORS, clamp, boreGeometry } from '../model/state.js'
+import { V, group, box, part, release } from './parts.js'
 import { psPoint } from './slim.js'
 
 // Reuse curves when only a different device is moving. The cache is bounded

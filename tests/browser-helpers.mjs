@@ -10,7 +10,7 @@ export const url = process.env.ROOM_URL || pathToFileURL(resolve('dist/index.htm
 
 // The production document is tested without debug hooks. On macOS, prefer
 // the locally installed hardware-accelerated browser for the motion benchmark.
-export async function exercise(callback) {
+export async function exercise(callback, { deviceScaleFactor = 1 } = {}) {
   const hardware = process.platform === 'darwin' && !process.env.CI
   const installed = hardware && existsSync('/Applications/Google Chrome.app')
   const browser = await chromium.launch({
@@ -21,7 +21,11 @@ export async function exercise(callback) {
   })
   try {
     await mkdir(results, { recursive: true })
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
+    const page = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+      acceptDownloads: true,
+      deviceScaleFactor,
+    })
     const errors = [],
       outside = []
     page.on('pageerror', e => errors.push(e.message))

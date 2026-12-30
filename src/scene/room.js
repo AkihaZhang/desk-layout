@@ -14,7 +14,6 @@ import {
   make,
   part,
   pipe,
-  ball,
   seeded,
   black,
   edgeb,

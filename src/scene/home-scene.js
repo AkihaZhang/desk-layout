@@ -4,27 +4,21 @@ import { layerHit, level, altered, markEnv, pickable, assign } from '../model/la
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { group, box, patch, V, release, PI, part } from './parts.js'
+import { group, patch, V, PI } from './parts.js'
 import { piece } from './pieces.js'
 import { shell } from './shell.js'
 import { wireRoom } from './house-wires.js'
 import { createWires } from './wires.js'
-import { clamp, round, copy, visible } from '../model/state.js'
+import { clamp, copy, visible } from '../model/state.js'
 import {
   deskItems,
   roomToLocal,
   type,
-  angle,
   rad,
-  label,
-  variants,
   chair,
-  corners,
-  edges,
   framed,
   idNames,
   doorLeaf,
-  chairTest,
   localToRoom,
   moveItem,
   dockIfClose,

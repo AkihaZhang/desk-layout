@@ -3,12 +3,9 @@ import { apertures, doubleOutlet } from './outlet.js'
 import * as T from 'three'
 import {
   group,
-  part,
   panel,
   box,
-  V,
   surface,
-  roundel,
   cyl,
   pack,
   mat,
@@ -19,11 +16,8 @@ import {
   PI,
   linen,
   ivory,
-  edgeb,
-  trim,
-  silver,
 } from './parts.js'
-import { curtainParts, doorLeaf, socketPosition, rad, localToRoom, wallNames } from '../model/space.js'
+import { curtainParts, doorLeaf, socketPosition, rad, wallNames } from '../model/space.js'
 import { face } from './pieces.js'
 
 const brass = make('#b79b76', { metalness: 0.45, roughness: 0.31 }),

@@ -8,7 +8,6 @@ import {
   presets,
   objectLayers,
 } from '../model/layers.js'
-import { label } from '../model/space.js'
 
 const $ = q => document.querySelector(q),
   $$ = q => [...document.querySelectorAll(q)]

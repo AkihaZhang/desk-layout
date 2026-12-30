@@ -1,5 +1,5 @@
 import { mounting, keepOffPanel, facing } from './mount.js'
-import { round, clamp, copy, bounds, visible, info } from './state.js'
+import { round, clamp, bounds, visible } from './state.js'
 
 export const variants = {
   desk: ['三抽书桌', 150, 50, 76.5, 'table'],

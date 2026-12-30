@@ -9,9 +9,7 @@ import {
   doorLeaf,
   chairTest,
   clearanceToDoor,
-  idNames,
   rad,
-  edges,
   label,
 } from '../model/space.js'
 
