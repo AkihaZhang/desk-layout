@@ -13,6 +13,10 @@ const dark = '#080c11',
 const gun = make('#414b55', { metalness: 0.41, roughness: 0.36 })
 const metal = make('#b8bdc4', { metalness: 0.47, roughness: 0.32 })
 const light = make('#4997fa', { emissive: 0x288cff, emissiveIntensity: 1.55 })
+shiny.name = 'PS5 Slim · 亮面白'
+satin.name = 'PS5 Slim · 磨砂白'
+lip.name = 'PS5 Slim · 内壁及封边'
+face.name = 'PS5 Slim · 黑色高光'
 const H = 35.8,
   foot = 0.8
 const blend = u => ((u = Math.min(1, Math.max(0, u))), u * u * (3 - 2 * u))
@@ -20,10 +24,11 @@ const ventX = v => 1.0 + 1.315 * v * v - 0.14 * Math.sin(PI * v)
 const front = v => 10.71 - 0.74 * Math.sin(PI * v) - 0.1 * v
 const half = v => 2.77 + 1.23 * (2 * v - 1) ** 2
 const rise = v => blend((0.554 - v) / 0.12)
-const width = (v, t, drive) =>
-  half(v) -
-  0.15 * Math.sin(PI * t) +
-  (drive ? (5.6 - half(v) + 0.15 * Math.sin(PI * t)) * rise(v) * blend((t - 0.05) / 0.23) : 0)
+function width(v, t, drive) {
+  const crown = 0.15 * Math.sin(PI * T.MathUtils.clamp((t - 0.125) / 0.6875, 0, 1))
+  const profile = half(v) - crown
+  return drive ? T.MathUtils.lerp(profile, 5.6, rise(v) * blend((t - 0.05) / 0.23)) : profile
+}
 function shellPart(parent, id, name) {
   const item = group(parent, name)
   item.userData.layer = id
@@ -156,11 +161,16 @@ function frontPanel(g) {
 }
 function discSlot(g) {
   const q = group(g, '光驱窗口')
+  // Seat the optional slot in the curved drive fascia.
   function at(y, z = 0) {
-    return [3.42, y, front(y / H) + 0.032 + z]
+    const v = y / H,
+      edge = ventX(v) + 0.095
+    const angle = Math.acos((3.42 - edge) / (5.6 - edge))
+    const skin = front(v) + 0.09 - 1.45 * (1 - Math.sin(angle))
+    return [3.42, y, skin - 0.11 + z]
   }
   const samples = Array.from({ length: 21 }, (_, i) => at(1.79 + i * 0.659))
-  pipe(q, lip, samples, 0.246, 2)
+  pipe(q, lip, samples, 0.18, 2)
   pipe(
     q,
     dark,
@@ -168,7 +178,7 @@ function discSlot(g) {
     0.126,
     2,
   )
-  box(q, gun, 3.42, 1.98, front(1.98 / H) + 0.306, 0.37, 0.64, 0.122, 0.06)
+  box(q, gun, 3.42, 1.98, at(1.98, 0.23)[2], 0.37, 0.64, 0.122, 0.06)
   pack(q)
 }
 function rear(g) {
