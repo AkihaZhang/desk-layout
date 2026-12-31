@@ -195,7 +195,7 @@ const textile = {},
     side: T.DoubleSide,
   })
 function balcony(r, g) {
-  const { L, D, H, glassW: w, glassH: h, curtains: c } = r,
+  const { L, D, H, glassW: w, glassH: h } = r,
     z0 = D * 0.5
   const view = group(g, '窗外与护栏')
   view.userData.layer = 'sky'

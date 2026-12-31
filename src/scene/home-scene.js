@@ -27,7 +27,6 @@ import {
 } from '../model/space.js'
 import { annotateHome } from './home-labels.js'
 
-const extent = [-1, 1]
 export function worldStage({ cv, host, renderer, get, invalidate, source, motion }, actions) {
   const scene = new T.Scene(),
     ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 4800),
@@ -327,7 +326,6 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
     const { L, D, H } = r,
       d = r.o.desk,
       p = r.o.piano
-    const focus = k => r.o[k] || d
     const getPoint = (o, x, z, y) => {
       const q = localToRoom(o, x, z)
       return V(q.x, y, q.z)

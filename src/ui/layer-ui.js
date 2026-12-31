@@ -9,8 +9,7 @@ import {
   objectLayers,
 } from '../model/layers.js'
 
-const $ = q => document.querySelector(q),
-  $$ = q => [...document.querySelectorAll(q)]
+const $ = q => document.querySelector(q)
 const icon = k => '<i data-i="' + k + '"></i>'
 const btn = (key, text, ic = '') =>
   '<button type="button" class="outlined" data-layer-op="' +
@@ -102,7 +101,6 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
   let panel = $('#layerSide'),
     filters = 'all',
     query = '',
-    lastSelected = '',
     dragging = null,
     brush = false,
     details = false,
@@ -169,7 +167,6 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
       const tab = options().find(tab => tab.items.some(([k]) => k === key))
       filters = tab?.id || 'all'
       query = ''
-      lastSelected = key || ''
       render(true)
       if (key)
         requestAnimationFrame(() => {
@@ -181,7 +178,6 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
           }
         })
     } else {
-      lastSelected = ''
       paintUI()
       panel.innerHTML = ''
     }
@@ -225,7 +221,7 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
   function render(reset = false) {
     badge()
     if (!opened()) return
-    const { r, h } = get()
+    const { r } = get()
     const st = reset ? 0 : $('#alphaList')?.scrollTop || 0
     const cats = options()
     if (!cats.some(g => g.id === filters)) filters = 'all'
@@ -422,10 +418,7 @@ export function layerUI({ get, stage, house, icons, remember, paintUI, message, 
       to,
       packAlpha,
       home,
-      look,
-      layout,
       hact,
-      camera,
       action,
     } = el.dataset
     const { r, s } = get()

@@ -135,10 +135,8 @@ export function setup(get, callbacks) {
     oldW = 0,
     oldH = 0,
     framing = { width: 216, height: 175 },
-    last = null,
     hot = null,
-    drag = null,
-    adjustment = 0
+    drag = null
   const ray = new T.Raycaster(),
     pt = new T.Vector2()
   function syncAdditions() {
@@ -1042,7 +1040,7 @@ export function setup(get, callbacks) {
     }
     const hit = hitTest(e)
     if (!hit || !hit.id) return
-    const { s, ui } = get(),
+    const { s } = get(),
       p = s.poses[hit.id]
     drag = {
       id: hit.id,
@@ -1064,7 +1062,7 @@ export function setup(get, callbacks) {
   function move(e) {
     if (world?.active || get().viewing) return
     if (drag && e.pointerId === drag.pointer) {
-      const { g, s } = get()
+      const { g } = get()
       const dx = e.clientX - drag.start[0],
         dy = e.clientY - drag.start[1]
       if (!drag.moved && Math.hypot(dx, dy) < 3) return

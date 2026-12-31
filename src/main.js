@@ -992,7 +992,6 @@ try {
     dims,
     monitorDims,
     setTab,
-    choose,
     icons,
   })
   const sizeEditor = bindSizeEditor({ get, stage, house, remember, paintUI, message })

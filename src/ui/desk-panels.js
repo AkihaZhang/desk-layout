@@ -8,7 +8,6 @@ import {
   schemes,
   initial,
   info,
-  bounds,
   size,
   visible,
   round,
@@ -224,11 +223,9 @@ export function deskPanels(ctx, stage) {
   }
   function layout() {
     const p = s.poses.pc,
-      sc = schemes[which],
       key = ui.selected,
       pc = key === 'pc',
       q = s.poses[key],
-      a = bounds(s, g, key),
       m = size(key, g)
     const dim = m.map((x, i) => round(x) + [' 宽', ' 高', ' 深'][i]).join(' × ')
     const hint = pc

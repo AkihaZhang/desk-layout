@@ -4,7 +4,6 @@ import { clamp } from '../model/state.js'
 import { socketPosition, localToRoom } from '../model/space.js'
 import { deviceScale } from '../model/state.js'
 
-const addV = (p, q) => p.map((v, i) => v + q[i])
 const inside = (r, p) => [clamp(p[0], 1.5, r.L - 1.5), p[1], clamp(p[2], 1.5, r.D - 1.5)]
 function socket(r, obj, slot) {
   const [x, y, z] = socketPosition(r, obj)
@@ -21,7 +20,7 @@ const local = (o, x, y, z) => {
   return [a.x, y + o.y, a.z]
 }
 function track(r, p) {
-  const [x, y, z] = inside(r, p)
+  const [x, , z] = inside(r, p)
   let cost = Infinity,
     where
   for (let [dist, u, v, s] of [

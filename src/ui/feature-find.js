@@ -49,7 +49,6 @@ function index(ctx) {
     dims,
     monitorDims,
     setTab,
-    choose,
   } = ctx
   const { g, r, h, s, ui } = get()
   const list = []

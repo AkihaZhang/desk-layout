@@ -24,14 +24,10 @@ import {
 } from './parts.js'
 import { clamp, boreGeometry } from '../model/state.js'
 
-const wood = surface('desk', '#cbbbad', 6),
-  side = surface('side', '#d8cbbf', 4),
-  white = '#f3f1ed',
-  cream = '#eee8df',
+const side = surface('side', '#d8cbbf', 4),
   board = surface('board', '#b8a690', 7),
   base = '#7e6350',
-  warmwall = '#f1efea',
-  dark = '#332b33'
+  warmwall = '#f1efea'
 const shelfglass = make('#273137', {
   transparent: true,
   opacity: 0.69,

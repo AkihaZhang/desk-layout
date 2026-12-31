@@ -96,7 +96,7 @@ export function nativeSize(k, g) {
   }[k]
 }
 export function limit(p, dim, key, pad = true) {
-  const [body, h, d] = size(key, dim),
+  const [body, , d] = size(key, dim),
     w = key === 'ps' ? Math.max(body, 14.6 * deviceScale('ps', dim)[0]) : body,
     under = key === 'pc' && !p.top,
     wide = p.rot % 2 ? d : w,
@@ -265,8 +265,7 @@ export function info(s, g, route) {
     let a = bounds(s, g, one),
       b = bounds(s, g, two)
     if (one === 'screen' || two === 'screen') {
-      const k = one === 'screen' ? one : two,
-        o = one === 'screen' ? b : a,
+      const o = one === 'screen' ? b : a,
         f = one === 'screen' ? a : b,
         m = s.poses.screen
       const fw = (g.footW || 20.5) / 2,

@@ -38,8 +38,7 @@ export const defaultHouse = {
   library: 'seat',
   shelf: false,
 }
-const $ = s => document.querySelector(s),
-  $$ = s => Array.from(document.querySelectorAll(s))
+const $ = s => document.querySelector(s)
 export function createHouse({
   get,
   stage,
@@ -130,7 +129,7 @@ export function createHouse({
     world.update()
   }
   function hint() {
-    const { h, r } = get()
+    const { h } = get()
     const inside = ['sitting', 'music', 'frontDoor', 'opposite', 'walk'].includes(h.cam)
     const str =
       h.tool === 'tape'
@@ -251,7 +250,7 @@ export function createHouse({
     message('已添加' + label(o))
   }
   function modify(key, val) {
-    const { r, h, g, s, ui } = get(),
+    const { r, h, s, ui } = get(),
       k = h.selected,
       o = r.o[k]
     if (key === 'time' || key === 'lightOn') {

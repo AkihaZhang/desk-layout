@@ -453,7 +453,7 @@ export function relativePiano(r, g) {
 export function deskItems(r, g, s) {
   const o = r.o.desk,
     res = []
-  for (const [id, p] of Object.entries(s.poses)) {
+  for (const id of Object.keys(s.poses)) {
     if (!visible(s, id)) continue
     const f = bounds(s, g, id),
       pt = localToRoom(o, (f.x1 + f.x2 - g.w) / 2, (f.z1 + f.z2 - g.d) / 2)

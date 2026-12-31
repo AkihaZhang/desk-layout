@@ -2,9 +2,7 @@ import * as T from 'three'
 import { PI, group, make, box, pack, pipe, cyl, roundel, part, surface } from './parts.js'
 
 const gold = make('#b19a7a', { metalness: 0.33, roughness: 0.39 }),
-  satin = make('#c5af8d', { roughness: 0.45, metalness: 0.29 }),
   brass = make('#dfc8a5', { metalness: 0.3, roughness: 0.28 }),
-  recess = '#3c322a',
   black = '#151a20',
   rim = '#68533d'
 // GB 1002-2024 figures 2 and 4. Coordinates are in centimetres, looking at the face.

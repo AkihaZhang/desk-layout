@@ -14,7 +14,6 @@ import {
   optionsFor,
   supports,
   wallNames,
-  framed,
   fixedItems,
 } from '../model/space.js'
 import { wireRoom } from '../scene/house-wires.js'
@@ -169,7 +168,6 @@ const iconFor = o => iconsBy[o.kind] || 'Box'
 const $ = s => document.querySelector(s)
 export function housePanels({ get, stage, bookmarks }) {
   function status(check) {
-    const { h, r } = get()
     const notes = check.notes
     const target = $('#checkHint')
     target.innerHTML = notes.length
@@ -237,7 +235,7 @@ export function housePanels({ get, stage, bookmarks }) {
     )
   }
   function sectionItem(check) {
-    const { r, g, s, h, ui } = get(),
+    const { r, g, s, h } = get(),
       k = h.selected,
       o = r.o[k],
       t = type(o),
@@ -472,7 +470,7 @@ export function housePanels({ get, stage, bookmarks }) {
   }
 
   function sectionAdd() {
-    const { h, r } = get(),
+    const { h } = get(),
       t = h.library
     return (
       sec(
@@ -501,7 +499,7 @@ export function housePanels({ get, stage, bookmarks }) {
     )
   }
   function roomSettings() {
-    const { r, g, s, h, ui } = get()
+    const { r, h } = get()
     const n = (key, t, min, max, unit = 'cm') => entry(key, t, r[key], min, max, unit)
     const sectionOne = sec(
       row('<h2>房间尺寸</h2>' + flag('视频估算')) +
@@ -620,11 +618,10 @@ export function housePanels({ get, stage, bookmarks }) {
   }
 
   function sectionCheck(check) {
-    const { r, g, s, h, ui } = get()
+    const { r, g, s, ui } = get()
     let paths = wireRoom(r, g, s, ui, stage.paths())
     const report = info(s, g, ui.route)
     const list = [...new Set([...check.notes, ...report.warnings])]
-    const est = k => round(k)
     const text = list.length
       ? list.map(t => infoBox(t, true)).join('')
       : infoBox('当前摆放未发现明显重叠。')
@@ -646,8 +643,6 @@ export function housePanels({ get, stage, bookmarks }) {
         ? '座椅已经进入开门区。'
         : '后退约 ' + door.first + ' cm 就会进入门扇扫过的范围。'
     const doorText = seat.hidden ? '' : infoBox(together + advice, swept)
-    const p = framed(r.o.piano),
-      z = framed(seat)
     const all = Object.entries(netNames)
       .map(([k, n]) => '<span><i class="dot" style="--dot:' + COLORS[k] + '"></i>' + n + '</span>')
       .join('')

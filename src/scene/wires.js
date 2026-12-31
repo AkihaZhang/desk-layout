@@ -32,7 +32,7 @@ export function smoothed(coords) {
 }
 export function wirePaths(s, g, route, network = false) {
   let list = []
-  const { pc, strip, ps, screen, bar, left, right, hub, keyboard, mouse } = s.poses
+  const { pc, strip, screen, bar, left, right, hub, mouse } = s.poses
   const w = g.w,
     d = g.d,
     h = g.h,
@@ -41,7 +41,6 @@ export function wirePaths(s, g, route, network = false) {
     sz = strip.z,
     post = g.plug,
     ph = g.plugH || h + 18,
-    py = base(s, g, 'pc'),
     ix = clamp(g.pass, 6, w - 6),
     pZ = 5.4
   const gap = g.displayH - Math.min(g.displayH - 3.4, (35.88 * g.m) / 61.43)
