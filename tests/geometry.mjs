@@ -132,7 +132,38 @@ await exercise(async ({ click, select, number, download, change, frames }) => {
   const after = moved.position('PS5 Slim · 光驱版')
   near(after[1], 78.5 + 0.8)
   assert.ok(Math.abs(after[2] - ps[2]) > 40)
+  for (const kind of [
+    'chargeDock',
+    'cdPlayer',
+    'wallStrip',
+    'deskRack',
+    'chargeStation',
+    'controller',
+  ]) {
+    await click('[data-htab="add"]')
+    await frames()
+    await click('[data-create="' + kind + '"]')
+    await frames()
+  }
+  const extra = await load(await download('closed', 'accessories-room.glb'))
+  for (const [name, [w, h, d, turned]] of Object.entries({
+    'DS5 手柄充电座': [5.2, 6.2, 15.9, true],
+    '桌面小型 CD 机': [22, 7.5, 16],
+    挂墙式固定插排: [32, 6.4, 5.4],
+    桌面小型收纳架: [30, 22, 16],
+    桌面充电站: [22, 8.5, 13],
+    'DS5 手柄': [16, 6.6, 10.6],
+  })) {
+    const size = extra.extents(extra.named(name)).getSize(new Vector3())
+    const width = turned ? d : w,
+      depth = turned ? w : d
+    assert.ok(size.x > width * 0.65 && size.x <= width + 0.05, name + ' width ' + size.x)
+    assert.ok(size.y > h * 0.65 && size.y <= h + 0.05, name + ' height ' + size.y)
+    assert.ok(size.z > depth * 0.65 && size.z <= depth + 0.05, name + ' depth ' + size.z)
+  }
+  near(extra.position('DS5 手柄充电座')[1], 78.5)
+  near(extra.position('挂墙式固定插排')[1], 78.5 + 28)
   console.log(
-    'Checked wall contact, socket position, both console meshes, ports and finishes after changing desk position and height.',
+    'Checked wall contact, socket position, both console meshes, ports, finishes and six new accessory meshes after changing desk position and height.',
   )
 })

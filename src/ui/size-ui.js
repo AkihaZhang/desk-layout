@@ -68,7 +68,7 @@ export function sizeEditor(ctx, key) {
             ? '机箱本体不含托板。托板、接线与净空会联动。'
             : device
               ? '以设备正面为准，三个桌面方案共用尺寸。'
-              : '拖动滑块，或直接输入实测尺寸。'
+              : '拖动滑块，或直接输入实测尺寸；这是当前物件的手动设置。'
   return (
     '<section class="stack sizeEditor" data-editor="' +
     key +

@@ -19,6 +19,7 @@
 | `src/scene/parts.js`                                                        | 基础几何、纹理、材质、同材质网格合并、资源清理                             |
 | `src/scene/room.js`、`shell.js`、`pieces.js`                                | 书桌和琴、房间结构、可替换家具                                             |
 | `src/scene/devices.js`、`slim.js`、`ax3000t.js`、`outlet.js`、`xi-model.js` | 电脑设备、PS5 Slim、AP、五孔面板与抽屉摆件                                 |
+| `src/scene/gear.js`                                                         | DS5 手柄/充电座、CD 机、挂墙插排、桌面收纳架与充电站                       |
 | `src/scene/wires.js`、`house-wires.js`                                      | 设备接头、路径、预留长度和跨房间走线                                       |
 | `src/scene/motion.js`、`home-labels.js`                                     | 室内漫游、运动画质预算和二维标注                                           |
 | `src/ui/house-ui.js`、`house-panels.js`、`desk-panels.js`                   | 房间事件和命令、全屋及书桌属性面板                                         |

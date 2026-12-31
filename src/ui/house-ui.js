@@ -23,6 +23,7 @@ import {
 } from '../model/space.js'
 import { worldStage } from '../scene/home-scene.js'
 import { limit, visible, clamp, round, copy, info } from '../model/state.js'
+import { resizeObject } from '../model/measurements.js'
 
 import { icon as i } from './icons.js'
 import { housePanels } from './house-panels.js'
@@ -35,7 +36,8 @@ export const defaultHouse = {
   tool: 'move',
   cutWalls: false,
   hideCab: false,
-  library: 'seat',
+  library: 'digital',
+  newKind: 'chargeDock',
   shelf: false,
 }
 const $ = s => document.querySelector(s)
@@ -224,7 +226,7 @@ export function createHouse({
     panel.scrollTop = scroll
     hint()
   }
-  function add(kind, from = null) {
+  function add(kind, from = null, custom = null) {
     const { r, g, h } = get()
     if (Object.keys(r.o).length > 88) return message('物件较多，请先移除一些闲置物品')
     remember()
@@ -232,7 +234,14 @@ export function createHouse({
       o = (r.o[id] = from
         ? { ...copy(from), hidden: false, lock: false, title: '' }
         : item(kind, round(r.L / 2), round(r.D / 2)))
-    if (type(o) === 'cab') {
+    if (custom) resizeObject(get(), id, custom)
+    if (type(o) === 'wallGear') {
+      o.y = round(clamp(g.h + 28, 24, r.H - o.h - 8))
+      mount(r, id, 'north')
+      o.x = round(clamp(g.w + 24, o.w / 2 + 4, r.L - o.w / 2 - 4))
+      constrain(r, o)
+      follow(r)
+    } else if (type(o) === 'cab') {
       o.y = 130
       mount(r, id, 'south')
       o.x = r.L * 0.57
@@ -240,6 +249,7 @@ export function createHouse({
       mount(r, id, 'desk')
       o.oz = r.o.desk.d / 2 - o.d / 2 - 3
       o.ox = -(r.o.desk.w - o.w) / 2 + 6
+      if (kind === 'chargeDock' && !from) o.a = 90
       findDeskPlace(r, g, get().s, id)
     } else if (o.kind !== 'carpet') freeSpot(r, id, { x: o.x, z: o.z })
     follow(r)
@@ -247,7 +257,11 @@ export function createHouse({
     h.tab = 'place'
     h.mark = true
     changed({ layout: true, reset: true })
-    message('已添加' + label(o))
+    message(
+      '已添加' +
+        label(o) +
+        (custom ? '（' + round(o.w) + ' × ' + round(o.d) + ' × ' + round(o.h) + ' cm）' : ''),
+    )
   }
   function modify(key, val) {
     const { r, h, s, ui } = get(),
@@ -270,6 +284,11 @@ export function createHouse({
     }
     if (key === 'library') {
       h.library = val
+      refresh()
+      return
+    }
+    if (key === 'newKind') {
+      h.newKind = val
       refresh()
       return
     }
@@ -395,6 +414,22 @@ export function createHouse({
       remember()
       r.power = { wall: 'north', x: 81, h: 94.5 }
       changed({ build: true })
+      return
+    }
+    if (key === 'createSized') {
+      const form = $('[data-add-form]'),
+        dims = form
+          ? Object.fromEntries(
+              [...form.querySelectorAll('[data-add-dim]')].map(el => [
+                el.dataset.addDim,
+                el.valueAsNumber,
+              ]),
+            )
+          : {}
+      if (!['w', 'd', 'h'].every(axis => Number.isFinite(dims[axis]) && dims[axis] > 0))
+        return message('请填写有效的宽、深、高')
+      if (!Object.hasOwn(variants, h.newKind)) return message('请先选择模型')
+      add(h.newKind, null, dims)
       return
     }
     if (key === 'deskBody') return select('desk')

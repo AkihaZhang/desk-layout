@@ -21,6 +21,7 @@
     "test:view": "node tests/view.mjs",
     "test:snapshots": "node tests/snapshots.mjs",
     "test:scene": "node tests/geometry.mjs",
+    "test:accessories": "node tests/accessories.mjs",
     "test:perf": "node tests/motion.mjs",
     "check": "npm run format:check && npm test && npm run build",
     "format": "prettier --write .",

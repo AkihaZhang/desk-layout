@@ -124,11 +124,18 @@ const named = (r, k) => {
 }
 const objOpts = list => Object.fromEntries(list.map(k => [k, variants[k][0]]))
 export const listKinds = {
+  digital: ['chargeDock', 'cdPlayer', 'wallStrip', 'deskRack', 'chargeStation', 'controller'],
   seat: ['ergo', 'mist', 'bench', 'red', 'stool', 'low'],
   floor: ['shelf', 'cart', 'rack', 'custom', 'ledge', 'carpet', 'floorLamp', 'pot'],
   small: ['plant', 'book', 'cup', 'headphones'],
 }
 export const iconsBy = {
+  chargeDock: 'Cable',
+  cdPlayer: 'Disc3',
+  wallStrip: 'PlugZap',
+  deskRack: 'PackageOpen',
+  chargeStation: 'BatteryCharging',
+  controller: 'Gamepad2',
   ergo: 'Armchair',
   mist: 'Armchair',
   red: 'Square',
@@ -324,7 +331,7 @@ export function housePanels({ get, stage, bookmarks }) {
         status(check),
     )
     text += sizeEditor(get(), k) + equipmentPanel(r, s)
-    const isMounted = t === 'ap' || t === 'small' || t === 'cab'
+    const isMounted = t === 'ap' || t === 'small' || t === 'cab' || t === 'wallGear'
     if (isMounted) {
       const surfaces = Object.fromEntries(
         keys
@@ -332,7 +339,7 @@ export function housePanels({ get, stage, bookmarks }) {
           .map(n => [n, named(r, n)]),
       )
       const opts =
-        t === 'cab'
+        t === 'cab' || t === 'wallGear'
           ? { free: '自由定位', ...wallNames }
           : {
               ...surfaces,
@@ -472,10 +479,37 @@ export function housePanels({ get, stage, bookmarks }) {
   function sectionAdd() {
     const { h } = get(),
       t = h.library
+    const manualKind = Object.hasOwn(variants, h.newKind) ? h.newKind : 'chargeDock'
+    const [, dw, dd, dh] = variants[manualKind]
+    const kindOptions = Object.fromEntries(
+      Object.values(listKinds)
+        .flat()
+        .map(k => [k, variants[k][0]]),
+    )
+    const sizeEntry = (axis, title, value) => {
+      const native = axis === 'w' ? dw : axis === 'd' ? dd : dh
+      const low = Math.max(0.5, Math.round(native * 0.45 * 100) / 100)
+      const high = Math.min(axis === 'd' ? 60 : 120, Math.round(native * 2.4 * 100) / 100)
+      return (
+        '<label>' +
+        title +
+        '<span class="field"><input type="number" inputmode="decimal" step="0.1" data-add-dim="' +
+        axis +
+        '" aria-label="新增物件' +
+        title +
+        '（厘米）" min="' +
+        low +
+        '" max="' +
+        high +
+        '" value="' +
+        value +
+        '"><small>cm</small></span></label>'
+      )
+    }
     return (
       sec(
         row('<h2>添置物件</h2>' + flag('尺寸可调')) +
-          switcher('library', { seat: '座椅', floor: '家具', small: '小物件' }, t) +
+          switcher('library', { digital: '数码', seat: '座椅', floor: '家具', small: '小物' }, t) +
           '<div class="catalog">' +
           listKinds[t]
             .map(k => {
@@ -494,8 +528,28 @@ export function housePanels({ get, stage, bookmarks }) {
             })
             .join('') +
           '</div>' +
-          sub('点击添加，单位为厘米。小物件可以放在桌面和边几上。自定义柜体可以模拟其他家具的占地。'),
-      ) + itemsList()
+          sub(
+            '点击添加，单位为厘米。桌面数码会优先放到桌面空位；挂墙插排会固定在书桌右侧墙面，可再改挂墙位置。小物件可以放在桌面和边几上。',
+          ),
+      ) +
+      sec(
+        row(title('按尺寸添置') + flag('手动')) +
+          '<div class="manualAdd" data-add-form>' +
+          pick('newKind', kindOptions, manualKind, false, '按尺寸添置的模型') +
+          '<div class="triple">' +
+          sizeEntry('w', '宽 W', dw) +
+          sizeEntry('d', '深 D', dd) +
+          sizeEntry('h', '高 H', dh) +
+          '</div>' +
+          '<button class="primary manualAddBtn" data-hact="createSized" type="button">' +
+          i('Plus') +
+          '按设定尺寸添置</button>' +
+          '</div>' +
+          sub(
+            '先选模型并手动填写宽、深、高，再按设定尺寸添加到桌面或房间。添加后可在「摆放」里继续用「外形尺寸」微调。',
+          ),
+      ) +
+      itemsList()
     )
   }
   function roomSettings() {

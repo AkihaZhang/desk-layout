@@ -12,6 +12,8 @@ import {
   localToRoom,
   roomToLocal,
   upgradeAP,
+  mount,
+  variants,
 } from '../src/model/space.js'
 import { resolveLight, localPeriod, setLight } from '../src/model/daylight.js'
 import { resizeObject, metrics, editDimension } from '../src/model/measurements.js'
@@ -237,4 +239,46 @@ test('new and built-in objects have independent visibility and linked cables', (
     'axA3',
   ])
     assert.ok(ids.includes(k), k)
+})
+test('digital accessories add on the desk or wall, keep their layers and resize manually', () => {
+  const c = setup(),
+    { r, g, s } = c
+  const expected = {
+    chargeDock: ['DS5 手柄充电座', 5.2, 15.9, 6.2],
+    cdPlayer: ['桌面小型 CD 机', 22, 16, 7.5],
+    wallStrip: ['挂墙式固定插排', 32, 5.4, 6.4],
+    deskRack: ['桌面小型收纳架', 30, 16, 22],
+    chargeStation: ['桌面充电站', 22, 13, 8.5],
+    controller: ['DS5 手柄', 16, 10.6, 6.6],
+  }
+  const added = []
+  for (const [kind, [name, w, d, h]] of Object.entries(expected)) {
+    assert.equal(variants[kind][0], name)
+    assert.deepEqual(variants[kind].slice(1, 4), [w, d, h])
+    const id = 'new' + r.next++
+    added.push(id)
+    r.o[id] = item(kind, r.L / 2, r.D / 2)
+    mount(r, id, kind === 'wallStrip' ? 'north' : 'desk')
+    const o = r.o[id]
+    if (kind === 'wallStrip') {
+      assert.equal(o.wall, 'north')
+      assert.ok(['north', 'south', 'west', 'east'].includes(o.wall))
+      close(o.z, o.d / 2)
+      assert.ok(o.y > g.h && o.y + o.h < r.H)
+    } else {
+      assert.equal(o.parent, 'desk')
+      close(o.y, g.h)
+      assert.ok(o.y + o.h < g.h + g.s)
+    }
+    const changed = resizeObject(c, id, { w: w + 1.1, d: d + 0.4, h: h + 0.3 })
+    close(changed.w, w + 1.1)
+    close(changed.d, d + 0.4)
+    close(changed.h, h + 0.3)
+    if (kind === 'wallStrip') close(o.z, o.d / 2)
+    else close(o.y, g.h)
+    putLevel(r, id, 40)
+    assert.equal(level(r, id), 40)
+  }
+  const ids = objectLayers(c, [], wirePaths(s, g, 'bore')).flatMap(gr => gr.items.map(([k]) => k))
+  for (const id of added) assert.ok(ids.includes(id), id)
 })

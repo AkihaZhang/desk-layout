@@ -69,6 +69,11 @@ import {
   Move,
   Settings2,
   ArrowRight,
+  Gamepad2,
+  Disc3,
+  PlugZap,
+  PackageOpen,
+  BatteryCharging,
 } from 'lucide'
 const allIcons = {
   Sun,
@@ -140,6 +145,11 @@ const allIcons = {
   Move,
   Settings2,
   ArrowRight,
+  Gamepad2,
+  Disc3,
+  PlugZap,
+  PackageOpen,
+  BatteryCharging,
 }
 export const icon = i => '<i data-i="' + i + '"></i>'
 export function icons(el = document) {

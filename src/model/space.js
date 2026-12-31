@@ -33,6 +33,12 @@ export const variants = {
   book: ['书本', 18, 25, 7, 'small'],
   cup: ['水杯', 9, 9, 13, 'small'],
   headphones: ['头戴耳机', 19, 17, 8, 'small'],
+  chargeDock: ['DS5 手柄充电座', 5.2, 15.9, 6.2, 'small'],
+  cdPlayer: ['桌面小型 CD 机', 22, 16, 7.5, 'small'],
+  wallStrip: ['挂墙式固定插排', 32, 5.4, 6.4, 'wallGear'],
+  deskRack: ['桌面小型收纳架', 30, 16, 22, 'small'],
+  chargeStation: ['桌面充电站', 22, 13, 8.5, 'small'],
+  controller: ['DS5 手柄', 16, 10.6, 6.6, 'small'],
   ledge: ['壁挂置物板', 42, 22, 10, 'cab'],
 }
 export const names = {
@@ -93,7 +99,19 @@ export function optionsFor(k, t) {
   if (k === 'piano') return ['covered', 'black', 'white']
   if (k === 'ap') return ['antenna', 'disk', 'pod']
   if (k === 'lamp') return ['rings', 'flat']
-  if (t === 'small') return ['plant', 'book', 'cup', 'headphones']
+  if (t === 'wallGear') return ['wallStrip']
+  if (t === 'small')
+    return [
+      'plant',
+      'book',
+      'cup',
+      'headphones',
+      'chargeDock',
+      'cdPlayer',
+      'deskRack',
+      'chargeStation',
+      'controller',
+    ]
   if (t === 'cab') return ['ledge', 'glass', 'open', 'doors']
   return [...seats, ...cases]
 }
@@ -541,7 +559,8 @@ export function checkRoom(r, g, s, ui) {
     if (k !== 'desk' && assets.some(p => hit(p, o))) push(k, name + '与电脑设备位置重叠')
     const fabric = fabrics.find(f => hit(o, f, 0.03))
     if (fabric) push(k, name + (fabric.header ? '与帘头重叠' : '进入窗帘范围'))
-    if (type(o) === 'cab' && Math.min(...edges(r, o)) > 1) push(k, name + '已离墙，请复核固定位置')
+    if (['cab', 'wallGear'].includes(type(o)) && Math.min(...edges(r, o)) > 1)
+      push(k, name + '已离墙，请复核固定位置')
     for (let j = i + 1; j < objects.length; j++) {
       const [k2, b] = objects[j]
       if (b.parent === k || o.parent === k2 || b.kind === 'carpet' || !hit(o, b)) continue

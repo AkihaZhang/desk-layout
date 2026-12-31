@@ -1,4 +1,5 @@
 import { ax3000t } from './ax3000t.js'
+import { digitalAccessory } from './gear.js'
 import * as T from 'three'
 import {
   PI,
@@ -392,7 +393,7 @@ export function piece(o, r) {
   else if (t === 'seat') timber(g, kind)
   else if (t === 'ap') router(g, kind)
   else if (t === 'lamp') fixture(g, kind, r.lightOn)
-  else accessory(g, kind, r)
+  else if (!digitalAccessory(g, kind)) accessory(g, kind, r)
   pack(g)
   g.scale.set(o.w / w, o.h / h, o.d / d)
   if (t !== 'lamp' && kind !== 'carpet' && !o.wall) patch(g, 0, 0, 1.63 * w, d * 1.72, 0.092, 0.36)
