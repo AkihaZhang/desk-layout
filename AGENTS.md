@@ -4,30 +4,30 @@
 
 ## 源码地图
 
-| 路径                                                                        | 职责                                                               |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `src/index.html`                                                            | 页面骨架、工具栏、帮助、保存状态的 JSON 脚本和打包标记             |
-| `src/main.js`                                                               | 启动装配、共享状态、撤销重做、面板刷新、桌面命令及文件保存         |
-| `src/model/state.js`                                                        | 设备参考尺寸、A/B/C 桌面布局、边界、净空、侧孔检查                 |
-| `src/model/space.js`                                                        | 房间、家具款式、坐标转换、支撑关系、门扇与碰撞检查、预设布局       |
-| `src/model/mount.js`                                                        | 墙板、墙插、门窗避让与墙面坐标                                     |
-| `src/model/measurements.js`                                                 | 单位、尺寸边界、参数更新、复位、相邻设备调整                       |
-| `src/model/layers.js`                                                       | 图层树、物件命中、可见度、透明度与相关线缆                         |
-| `src/model/daylight.js`                                                     | 本地时段计算、自动和手动照明优先级、旧快照迁移                     |
-| `src/scene/stage.js`                                                        | 共享 WebGLRenderer、书桌相机、拾取、拖动、标尺、导出与唯一渲染循环 |
-| `src/scene/home-scene.js`                                                   | 全屋组装、复用桌面几何、相机、墙体剖切、灯光与导出                 |
-| `src/scene/parts.js`                                                        | 基础几何、纹理、材质、同材质网格合并、资源清理                     |
-| `src/scene/room.js`、`shell.js`、`pieces.js`                                | 书桌和琴、房间结构、可替换家具                                     |
-| `src/scene/devices.js`、`slim.js`、`ax3000t.js`、`outlet.js`、`xi-model.js` | 电脑设备、PS5 Slim、AP、五孔面板与抽屉摆件                         |
-| `src/scene/wires.js`、`house-wires.js`                                      | 设备接头、路径、预留长度和跨房间走线                               |
-| `src/scene/motion.js`、`home-labels.js`                                     | 室内漫游、运动画质预算和二维标注                                   |
-| `src/ui/house-ui.js`、`house-panels.js`、`desk-panels.js`                   | 房间事件和命令、全屋及书桌属性面板                                 |
-| `src/ui/size-ui.js`、`layer-ui.js`、`sky-ui.js`                             | 实时尺寸、图层交互、时段与开关灯                                   |
-| `src/ui/feature-find.js`、`hints.js`、`icons.js`                            | 搜索索引、键盘导航、悬停说明和按需图标                             |
-| `src/ui/snapshots.js`、`trial.js`                                           | 快照导入导出和离线开孔试穿纸样                                     |
-| `src/ui/view-modes.js`、`src/styles/view-modes.css`                         | 观赏状态、编辑保护、灯光工具位置、全屏和窄屏适配                   |
-| `src/styles/index.css`                                                      | 样式入口。按功能分文件，主题色在 `theme.css`                       |
-| `scripts/`、`tests/`、`.github/workflows/pages.yml`                         | 构建、开发服务器、回归测试与 GitHub Pages 发布                     |
+| 路径                                                                        | 职责                                                                       |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `src/index.html`                                                            | 页面骨架、工具栏、帮助、保存状态的 JSON 脚本和打包标记                     |
+| `src/main.js`                                                               | 启动装配、共享状态、撤销重做、面板刷新、桌面命令及文件保存                 |
+| `src/model/state.js`                                                        | 设备参考尺寸、A/B/C 桌面布局、边界、净空、侧孔检查                         |
+| `src/model/space.js`                                                        | 房间、家具款式、坐标转换、支撑关系、门扇与碰撞检查、预设布局               |
+| `src/model/mount.js`                                                        | 墙板、墙插、门窗避让与墙面坐标                                             |
+| `src/model/measurements.js`                                                 | 单位、尺寸边界、参数更新、复位、相邻设备调整                               |
+| `src/model/layers.js`                                                       | 图层树、物件命中、可见度、透明度与相关线缆                                 |
+| `src/model/daylight.js`                                                     | 本地时段计算、自动和手动照明优先级、旧快照迁移                             |
+| `src/scene/stage.js`                                                        | 共享 WebGLRenderer、书桌相机、拾取、拖动、标尺、导出与唯一渲染循环         |
+| `src/scene/home-scene.js`                                                   | 全屋组装、复用桌面几何、相机、墙体剖切、灯光与导出                         |
+| `src/scene/parts.js`                                                        | 基础几何、纹理、材质、同材质网格合并、资源清理                             |
+| `src/scene/room.js`、`shell.js`、`pieces.js`                                | 书桌和琴、房间结构、可替换家具                                             |
+| `src/scene/devices.js`、`slim.js`、`ax3000t.js`、`outlet.js`、`xi-model.js` | 电脑设备、PS5 Slim、AP、五孔面板与抽屉摆件                                 |
+| `src/scene/wires.js`、`house-wires.js`                                      | 设备接头、路径、预留长度和跨房间走线                                       |
+| `src/scene/motion.js`、`home-labels.js`                                     | 室内漫游、运动画质预算和二维标注                                           |
+| `src/ui/house-ui.js`、`house-panels.js`、`desk-panels.js`                   | 房间事件和命令、全屋及书桌属性面板                                         |
+| `src/ui/size-ui.js`、`layer-ui.js`、`sky-ui.js`                             | 实时尺寸、图层交互、时段与开关灯                                           |
+| `src/ui/feature-find.js`、`hints.js`、`icons.js`                            | 搜索索引、键盘导航、悬停说明和按需图标                                     |
+| `src/ui/snapshots.js`、`trial.js`                                           | 快照导入导出和离线开孔试穿纸样                                             |
+| `src/ui/view-modes.js`、`src/styles/view-modes.css`                         | 观赏状态、编辑保护、灯光工具位置、全屏和窄屏适配                           |
+| `src/styles/index.css`                                                      | 样式入口。按功能分文件，主题色在 `theme.css`，小屏横向布局在 `compact.css` |
+| `scripts/`、`tests/`、`.github/workflows/pages.yml`                         | 构建、开发服务器、回归测试与 GitHub Pages 发布                             |
 
 ## 坐标与状态
 

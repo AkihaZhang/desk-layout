@@ -1,0 +1,141 @@
+/* A short landscape display has room beside the canvas, but too little below
+   it for a usable inspector. Keep the model visible while scrolling fields. */
+@media (min-width: 540px) and (max-width: 680px) and (max-height: 540px) {
+  body:not(.observing) {
+    --head: 84px;
+  }
+  body:not(.observing) .appbar {
+    padding-block: 4px;
+    row-gap: 3px;
+  }
+  body:not(.observing):not(.expanded) main {
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 43vw, 284px);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  body:not(.observing):not(.expanded) #stage {
+    grid-area: 1/1/3/2;
+  }
+  body:not(.observing):not(.expanded) #featureDock:not(.finding) {
+    grid-area: 1/2/2/3;
+    padding: 5px 7px 2px;
+    border-left: 1px solid var(--rule);
+    gap: 4px;
+  }
+  body:not(.expanded) #featureDock:not(.finding) .featureBox {
+    padding: 0 4px;
+    gap: 3px;
+  }
+  body:not(.expanded) #featureDock #featureSearch {
+    font-size: 12px;
+    min-width: 0;
+  }
+  body:not(.expanded) #featureDock #skyTools > button {
+    font-size: 11px;
+    padding: 0 4px;
+    gap: 3px;
+  }
+  body:not(.expanded) #featureDock #sceneTime > svg:last-child {
+    display: none;
+  }
+  body:not(.expanded) #featureDock #skyPanel {
+    bottom: auto;
+    top: calc(100% + 4px);
+    max-height: calc(100dvh - var(--head) - 55px);
+  }
+  body:not(.observing):not(.expanded) main > aside {
+    grid-area: 2/2/3/3;
+    border-left: 1px solid var(--rule);
+    min-width: 0;
+  }
+  #houseSide .tabs,
+  #deskSide .tabs {
+    height: 36px;
+    gap: 1px;
+    padding-inline: 4px;
+  }
+  #houseSide .tabs button,
+  #deskSide .tabs button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 0 3px;
+  }
+  #wholePanel,
+  #sidebar {
+    padding: 0 8px 10px;
+  }
+  #layerSide .alphaTop h2 {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #layerSide .alphaTop {
+    padding: 5px 8px;
+  }
+  #layerSide .alphaTools {
+    gap: 2px;
+  }
+  #layerSide .brushBtn {
+    padding-inline: 5px;
+  }
+  #wholePanel .glyph,
+  #stage #checkHint {
+    display: none;
+  }
+  body:not(.observing):not(.expanded) #stage :is(.roomcams, .views) {
+    top: 5px;
+    padding: 3px;
+    gap: 0;
+  }
+  body:not(.observing):not(.expanded) #stage :is(.roomcams, .views) button {
+    padding-inline: 5px;
+    min-height: 28px;
+    font-size: 11px;
+  }
+  body:not(.observing):not(.expanded) #stage :is(.roomtools, .toolbar, .zoom) {
+    gap: 0;
+    padding: 3px 2px;
+    bottom: 5px;
+  }
+  body:not(.observing):not(.expanded) #stage :is(.roomtools, .toolbar) {
+    left: 4px;
+  }
+  body:not(.observing):not(.expanded) #stage .zoom {
+    right: 4px;
+  }
+  body:not(.observing):not(.expanded) #stage :is(.roomtools, .toolbar, .zoom) button {
+    width: 24px;
+    min-height: 28px;
+    height: 28px;
+    padding-inline: 0;
+  }
+  body:not(.observing):not(.expanded) #stage .zoom #motionControl {
+    width: 42px;
+    min-width: 42px;
+    font-size: 10px;
+  }
+  body:not(.observing):not(.expanded) #stage .zoom #zoomvalue {
+    width: 33px;
+    font-size: 10px;
+  }
+  #stage #motionMenu {
+    max-height: calc(100% - 62px);
+    overflow: auto;
+  }
+}
+
+@media (max-height: 540px), (max-width: 775px) and (max-height: 760px) {
+  /* Keep the visibility tree reachable even with both toolbars open. */
+  #layerSide {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #layerSide #alphaList {
+    flex: 1 0 110px;
+  }
+}
+
+@media (max-width: 539px) and (max-height: 539px) {
+  body:not(.observing):not(.expanded) main {
+    overflow-y: auto;
+    grid-template-rows: minmax(185px, 53%) auto minmax(190px, 1fr);
+  }
+}

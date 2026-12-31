@@ -17,9 +17,15 @@ function checkLayout() {
   const viewing = document.body.classList.contains('observing')
   if (viewing && (!near(rect.width, innerWidth) || !near(rect.bottom, innerHeight)))
     problems.push('viewer clipping')
+  if (!viewing && !document.body.classList.contains('expanded')) {
+    const editor = document.querySelector(
+      document.body.classList.contains('in-house') ? '#wholePanel' : '#sidebar',
+    )
+    if (editor.clientHeight < 85) problems.push('editor is too short to use')
+  }
   const buttons = [
     ...document.querySelectorAll(
-      '.appbar button, .views button, .roomcams button, #skyTools > button, .zoom button',
+      '.appbar button, .views button, .roomcams button, #skyTools > button, .zoom button, .toolbar button, .roomtools button, .tabs button',
     ),
   ]
   for (const el of new Set(buttons)) {
@@ -261,6 +267,9 @@ await exercise(async ({ page, first, click, act, search, capture, frames, downlo
     [768, 1024],
     [735, 410],
     [681, 390],
+    [667, 375],
+    [568, 320],
+    [540, 320],
     [475, 815],
     [390, 844],
     [360, 780],
@@ -272,6 +281,8 @@ await exercise(async ({ page, first, click, act, search, capture, frames, downlo
       await click('[data-home=' + workspace + ']')
       for (const [w, h] of sizes) {
         await geometry(w, h)
+        if (w === 667 && workspace === 'room')
+          await capture(viewing ? 'landscape-viewer' : 'landscape-edit')
         if (w === 390 && workspace === 'room') await capture(viewing ? 'mobile-viewer' : 'mobile-edit')
       }
     }
@@ -290,6 +301,33 @@ await exercise(async ({ page, first, click, act, search, capture, frames, downlo
   await expectViewer(true)
   await expectFull(false)
   await toggle(false)
+
+  // The normal path above used the browser's real Fullscreen API. A blocked
+  // request should instead offer a clearly named, reversible page-only view.
+  await page.evaluate(() => {
+    Object.defineProperty(document.documentElement, 'requestFullscreen', {
+      configurable: true,
+      value: () => Promise.reject(new DOMException('Fullscreen unavailable', 'NotAllowedError')),
+    })
+  })
+  await click('#fullscreenToggle')
+  await frames()
+  assert.equal(await first('#fullscreenToggle').getAttribute('aria-label'), '退出铺满')
+  assert.equal(await page.evaluate(() => !!document.fullscreenElement), false)
+  assert.equal(await first('#houseSide').isVisible(), false)
+  await toggle(true)
+  await geometry(667, 375)
+  await page.keyboard.press('Escape')
+  await expectFull(false)
+  await expectViewer(true)
+  await toggle(false)
+  assert.equal(await first('#houseSide').isVisible(), true)
+  await geometry(568, 320)
+  await click('[data-layer-op="toggle"]')
+  await click('#layerSide [data-eye="mouse"]')
+  assert.equal(await first('[data-alpha=mouse]').inputValue(), '0')
+  await click('[data-layer-op="close"]')
+  await act('undo')
   console.log(
     'Canvas backing store, controls and viewport bounds passed at ' +
       sizes.length +

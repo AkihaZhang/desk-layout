@@ -706,6 +706,13 @@ export function featureFind(ctx) {
     selected = 0,
     composing = false,
     from = null
+  const fullHint = input.placeholder
+  const compact = matchMedia('(min-width: 540px) and (max-width: 650px) and (max-height: 540px)')
+  const updateHint = () => {
+    input.placeholder = compact.matches ? '搜索' : fullHint
+  }
+  compact.addEventListener('change', updateHint)
+  updateHint()
   kbd.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
   const height = () => {
     if (!panel.hidden)
