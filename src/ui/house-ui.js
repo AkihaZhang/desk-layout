@@ -1,11 +1,8 @@
 import {
-  findDeskPlace,
   variants,
-  item,
   initialRoom,
   chair,
   label,
-  type,
   moveItem,
   mount,
   normalizeRoom,
@@ -16,17 +13,16 @@ import {
   follow,
   checkRoom,
   arrange,
-  freeSpot,
   syncGeometry,
   centerSeat,
   fixedItems,
 } from '../model/space.js'
 import { worldStage } from '../scene/home-scene.js'
-import { limit, visible, clamp, round, copy, info } from '../model/state.js'
-import { resizeObject } from '../model/measurements.js'
+import { limit, visible, clamp, round, info } from '../model/state.js'
+import { placeItem } from '../model/placement.js'
 
 import { icon as i } from './icons.js'
-import { housePanels } from './house-panels.js'
+import { housePanels, listKinds } from './house-panels.js'
 export const defaultHouse = {
   active: true,
   tab: 'place',
@@ -37,7 +33,7 @@ export const defaultHouse = {
   cutWalls: false,
   hideCab: false,
   library: 'digital',
-  newKind: 'chargeDock',
+  newKind: 'controller',
   shelf: false,
 }
 const $ = s => document.querySelector(s)
@@ -57,6 +53,15 @@ export function createHouse({
   savedCamera,
 }) {
   const panel = $('#wholePanel')
+  const addable = new Set(Object.values(listKinds).flat())
+  const drafts = new Map()
+  panel.addEventListener('input', event => {
+    if (!event.target.hasAttribute('data-add-dim')) return
+    drafts.set(
+      get().h.newKind,
+      Array.from(panel.querySelectorAll('[data-add-dim]'), el => el.value),
+    )
+  })
   let lastTab = '',
     tape = null,
     world,
@@ -183,6 +188,7 @@ export function createHouse({
       h.mark = false
     }
     if (h.selected !== 'desk' || !s.poses[h.device] || !visible(s, h.device)) h.device = null
+    if (!addable.has(h.newKind)) h.newKind = defaultHouse.newKind
     const check = checkRoom(r, g, s, ui)
     check.notes = [...new Set([...info(s, g, ui.route).warnings, ...check.notes])]
     if (lastTab) scrolls[lastTab] = panel.scrollTop
@@ -222,47 +228,30 @@ export function createHouse({
           : h.tab === 'add'
             ? sectionAdd()
             : sectionCheck(check)
+    if (h.tab === 'add' && drafts.has(h.newKind)) {
+      const fields = panel.querySelectorAll('[data-add-dim]')
+      drafts.get(h.newKind).forEach((v, i) => {
+        fields[i].value = v
+      })
+    }
     icons(panel)
     panel.scrollTop = scroll
     hint()
   }
   function add(kind, from = null, custom = null) {
-    const { r, g, h } = get()
+    const ctx = get(),
+      { r, h } = ctx
+    if (ctx.viewing || !Object.hasOwn(variants, kind)) return
     if (Object.keys(r.o).length > 88) return message('物件较多，请先移除一些闲置物品')
     remember()
-    const id = 'new' + r.next++,
-      o = (r.o[id] = from
-        ? { ...copy(from), hidden: false, lock: false, title: '' }
-        : item(kind, round(r.L / 2), round(r.D / 2)))
-    if (custom) resizeObject(get(), id, custom)
-    if (type(o) === 'wallGear') {
-      o.y = round(clamp(g.h + 28, 24, r.H - o.h - 8))
-      mount(r, id, 'north')
-      o.x = round(clamp(g.w + 24, o.w / 2 + 4, r.L - o.w / 2 - 4))
-      constrain(r, o)
-      follow(r)
-    } else if (type(o) === 'cab') {
-      o.y = 130
-      mount(r, id, 'south')
-      o.x = r.L * 0.57
-    } else if (type(o) === 'small') {
-      mount(r, id, 'desk')
-      o.oz = r.o.desk.d / 2 - o.d / 2 - 3
-      o.ox = -(r.o.desk.w - o.w) / 2 + 6
-      if (kind === 'chargeDock' && !from) o.a = 90
-      findDeskPlace(r, g, get().s, id)
-    } else if (o.kind !== 'carpet') freeSpot(r, id, { x: o.x, z: o.z })
-    follow(r)
-    h.selected = id
-    h.tab = 'place'
-    h.mark = true
-    changed({ layout: true, reset: true })
-    message(
-      '已添加' +
-        label(o) +
-        (custom ? '（' + round(o.w) + ' × ' + round(o.d) + ' × ' + round(o.h) + ' cm）' : ''),
-    )
+    const id = 'new' + r.next++
+    const note = placeItem(ctx, id, kind, from, custom)
+    Object.assign(h, { selected: id, device: null, tab: 'place', mark: true })
+    if (h.cam === 'axBack') h.cam = 'focus'
+    changed({ layout: true, reset: true, fit: h.cam === 'focus' })
+    message('已添加' + label(r.o[id]) + (note ? ' · ' + note : ''))
   }
+  const showProduct = kind => stage.inspectProduct(kind, null, key => add(key))
   function modify(key, val) {
     const { r, h, s, ui } = get(),
       k = h.selected,
@@ -416,20 +405,26 @@ export function createHouse({
       changed({ build: true })
       return
     }
+    if (key === 'inspect') return stage.inspectProduct(o.kind, o)
+    if (key === 'sizeEntry') {
+      const form = $('[data-add-form]')
+      form.scrollIntoView({ block: 'center' })
+      form.querySelector('select').focus({ preventScroll: true })
+      return
+    }
+    if (key === 'resetEntry') {
+      drafts.delete(h.newKind)
+      refresh()
+      return
+    }
     if (key === 'createSized') {
-      const form = $('[data-add-form]'),
-        dims = form
-          ? Object.fromEntries(
-              [...form.querySelectorAll('[data-add-dim]')].map(el => [
-                el.dataset.addDim,
-                el.valueAsNumber,
-              ]),
-            )
-          : {}
-      if (!['w', 'd', 'h'].every(axis => Number.isFinite(dims[axis]) && dims[axis] > 0))
-        return message('请填写有效的宽、深、高')
-      if (!Object.hasOwn(variants, h.newKind)) return message('请先选择模型')
-      add(h.newKind, null, dims)
+      if (!addable.has(h.newKind)) return
+      const dims = {}
+      for (const field of panel.querySelectorAll('[data-add-dim]')) {
+        if (!field.reportValidity()) return
+        dims[field.dataset.addDim] = field.valueAsNumber
+      }
+      if (Object.keys(dims).length === 3) add(h.newKind, null, dims)
       return
     }
     if (key === 'deskBody') return select('desk')
@@ -662,6 +657,7 @@ export function createHouse({
     else if (object) select(object)
     else if (kind) modify('kind', kind)
     else if (create) add(create)
+    else if (btn.dataset.previewKind) showProduct(btn.dataset.previewKind)
   })
   document.addEventListener('change', e => {
     const t = e.target,
@@ -685,6 +681,7 @@ export function createHouse({
   }
   return {
     world,
+    showProduct,
     init,
     refresh,
     keydown,

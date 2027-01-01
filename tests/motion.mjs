@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { products } from './products.mjs'
 import { exercise } from './browser-helpers.mjs'
 
 // Count real clears of the visible WebGL color buffer. Do not include the
@@ -19,6 +20,15 @@ await exercise(
         return clear.apply(this, arguments)
       }
     })
+    if (process.env.WITH_GEAR === '1') {
+      for (const kind of Object.keys(products)) {
+        await click('[data-htab="add"]')
+        await click('[data-create="' + kind + '"]')
+        await frames()
+      }
+      console.log('Six accessories visible')
+    }
+    if (process.env.WITH_VIEWER === '1') await click('#viewToggle')
     await click('[data-look="frontDoor"]')
     await frames()
     for (const period of ['light', 'night']) {

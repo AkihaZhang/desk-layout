@@ -1,0 +1,194 @@
+.productCard {
+  position: relative;
+  min-width: 0;
+}
+.catalog .productCard [data-create] {
+  width: 100%;
+  gap: 2px;
+  padding: 12px 4px 10px;
+  border-radius: 11px;
+  background: linear-gradient(168deg, var(--mist), var(--panel));
+}
+.catalog .productCard [data-create]:hover {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.productCard img {
+  width: 90%;
+  height: 69px;
+  margin: 4px 0 3px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #192b3024);
+}
+.catalog .productCard .productLens {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-height: 29px;
+  width: 29px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: var(--floating);
+  border-radius: 8px;
+}
+.catalog .productCard .productLens:hover {
+  color: var(--primary);
+  background: var(--pale);
+}
+.productCard .productLens svg {
+  width: 16px;
+  height: 16px;
+}
+.productCard [data-create] small {
+  font-size: 11px;
+}
+#productView {
+  width: min(860px, 94vw);
+  height: min(740px, 92dvh);
+  max-width: none;
+  max-height: none;
+  background: var(--panel);
+  color: var(--ink);
+  overflow: hidden;
+}
+#productView[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+#productView header,
+#productView footer,
+.productAngles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 22px;
+}
+#productView header div,
+#productView footer div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+#productView h2 {
+  margin: 0;
+  font-size: 19px;
+}
+#productView header span,
+#productView small {
+  color: var(--quiet);
+  font-size: 13px;
+}
+#productView footer {
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#productView .productStage {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #f6f8f7, #dfe6e5);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-light='night'] #productView .productStage {
+  background: radial-gradient(ellipse at 50% 42%, #3b4953, #202b34);
+}
+#productView .productStage:active {
+  cursor: grabbing;
+}
+.productStage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.productAngles {
+  padding: 9px 15px;
+}
+.productAngles > div {
+  display: flex;
+  gap: 3px;
+}
+.productAngles button {
+  font-size: 13px;
+  min-width: 36px;
+}
+@media (max-width: 660px), (pointer: coarse) {
+  .productAngles small {
+    display: none;
+  }
+}
+@media (max-width: 510px), (max-height: 480px) {
+  #productView header,
+  #productView footer {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  #productView header div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+  #productView h2 {
+    font-size: 15px;
+  }
+  #productView header span,
+  #productView footer,
+  #productView small {
+    font-size: 11px;
+  }
+  #productView .primary {
+    height: 32px;
+    min-height: 32px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .productAngles {
+    padding: 5px 8px;
+    gap: 2px;
+  }
+  .productAngles button {
+    padding: 0 6px;
+    min-width: 32px;
+  }
+}
+.productPager {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  border-radius: 9px;
+  background: var(--mist);
+}
+.productPager button {
+  padding: 0 7px;
+  min-width: 32px;
+}
+.productPager [data-product-step='-1'] svg {
+  transform: rotate(180deg);
+}
+.productPager span {
+  min-width: 37px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 420px) {
+  #productView header {
+    padding-right: 5px;
+  }
+  #productView header div {
+    display: grid;
+    max-width: 46%;
+  }
+  .productPager button {
+    padding: 0 4px;
+    min-width: 26px;
+  }
+  #productView .productPager span {
+    min-width: 32px;
+  }
+}

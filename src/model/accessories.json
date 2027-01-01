@@ -1,0 +1,54 @@
+{
+  "controller": {
+    "label": "DualSense 手柄",
+    "model": "索尼 CFI-ZCT1W",
+    "icon": "Gamepad2",
+    "mm": [160, 106, 66],
+    "view": [0.25, 1.35, 0.76],
+    "keywords": "PS5 DS5 游戏手柄 无线"
+  },
+  "chargeDock": {
+    "label": "手柄双充座",
+    "model": "索尼 CFI-ZDS1",
+    "icon": "Cable",
+    "mm": [52, 159, 62],
+    "view": [1.12, 0.69, 0.64],
+    "keywords": "PS5 DS5 DualSense 充电座",
+    "angle": 90
+  },
+  "cdPlayer": {
+    "label": "天窗 CD 机",
+    "model": "飞傲 DM13 BT",
+    "icon": "Disc3",
+    "mm": [137.5, 144.7, 28.7],
+    "view": [0.63, 0.93, 1],
+    "keywords": "FiiO 播放器 光盘 随身听"
+  },
+  "chargeStation": {
+    "label": "三合一充电站",
+    "model": "贝尔金 WIZ017",
+    "icon": "BatteryCharging",
+    "mm": [172, 133.73, 143.64],
+    "view": [0.34, 0.38, 1],
+    "keywords": "Belkin MagSafe 无线充 手机手表耳机 支架",
+    "note": "横向宽度含两侧充电盘，按照片估算"
+  },
+  "wallStrip": {
+    "label": "壁挂四位插排",
+    "model": "公牛 GN-B2040",
+    "icon": "PlugZap",
+    "mm": [255, 29, 54],
+    "view": [0.44, 0.43, 1],
+    "keywords": "BULL 插线板 排插 插座 总控 挂墙",
+    "wall": true,
+    "note": "按横挂外壳估算，不含外接线缆"
+  },
+  "deskRack": {
+    "label": "双层收纳架",
+    "model": "山崎 Tosca 7816",
+    "icon": "PackageOpen",
+    "mm": [330, 120, 190],
+    "view": [0.56, 0.55, 1],
+    "keywords": "Yamazaki 置物架 木架 层架"
+  }
+}

@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { products } from './products.mjs'
 import { dimensions, initialAll, info, size, deviceScale, bounds } from '../src/model/state.js'
 import {
   initialRoom,
@@ -8,6 +9,11 @@ import {
   arrange,
   item,
   moveItem,
+  rotateItem,
+  hit,
+  deskItems,
+  corners,
+  replaceItem,
   follow,
   localToRoom,
   roomToLocal,
@@ -17,7 +23,8 @@ import {
 } from '../src/model/space.js'
 import { resolveLight, localPeriod, setLight } from '../src/model/daylight.js'
 import { resizeObject, metrics, editDimension } from '../src/model/measurements.js'
-import { mounting } from '../src/model/mount.js'
+import { placeItem } from '../src/model/placement.js'
+import { mounting, wallConflict } from '../src/model/mount.js'
 import { level, putLevel, linkVisible, objectLayers } from '../src/model/layers.js'
 import { wirePaths } from '../src/scene/wires.js'
 import { wireRoom } from '../src/scene/house-wires.js'
@@ -243,16 +250,8 @@ test('new and built-in objects have independent visibility and linked cables', (
 test('digital accessories add on the desk or wall, keep their layers and resize manually', () => {
   const c = setup(),
     { r, g, s } = c
-  const expected = {
-    chargeDock: ['DS5 手柄充电座', 5.2, 15.9, 6.2],
-    cdPlayer: ['桌面小型 CD 机', 22, 16, 7.5],
-    wallStrip: ['挂墙式固定插排', 32, 5.4, 6.4],
-    deskRack: ['桌面小型收纳架', 30, 16, 22],
-    chargeStation: ['桌面充电站', 22, 13, 8.5],
-    controller: ['DS5 手柄', 16, 10.6, 6.6],
-  }
   const added = []
-  for (const [kind, [name, w, d, h]] of Object.entries(expected)) {
+  for (const [kind, [name, w, d, h]] of Object.entries(products)) {
     assert.equal(variants[kind][0], name)
     assert.deepEqual(variants[kind].slice(1, 4), [w, d, h])
     const id = 'new' + r.next++
@@ -281,4 +280,103 @@ test('digital accessories add on the desk or wall, keep their layers and resize 
   }
   const ids = objectLayers(c, [], wirePaths(s, g, 'bore')).flatMap(gr => gr.items.map(([k]) => k))
   for (const id of added) assert.ok(ids.includes(id), id)
+})
+
+test('add all six, leaving the worktop and wall free from initial overlaps', () => {
+  for (const order of [
+    Object.keys(products),
+    ['controller', 'chargeDock', 'cdPlayer', 'chargeStation', 'wallStrip', 'deskRack'],
+  ]) {
+    const ctx = setup()
+    for (const kind of order) {
+      const id = 'new' + ctx.r.next++
+      assert.equal(placeItem(ctx, id, kind), '')
+      const o = ctx.r.o[id]
+      if (kind === 'wallStrip') {
+        assert.equal(o.wall, 'north')
+        close(o.z, 1.45)
+      } else {
+        assert.equal(o.parent, 'desk')
+        close(o.y, ctx.g.h)
+      }
+    }
+    assert.deepEqual(checkRoom(ctx.r, ctx.g, ctx.s, ctx.ui).notes, [])
+  }
+})
+
+test('fit rotated products against desk axes and preserve rotation on copy and desk moves', () => {
+  const ctx = setup()
+  const { r, g, s } = ctx
+  const desk = r.o.desk
+  moveItem(r, 'desk', 145, 118)
+  for (const key of ['stand', 'seat', 'low', 'piano', 'ap']) r.o[key].hidden = true
+  rotateItem(r, 'desk', 37)
+  assert.equal(placeItem(ctx, 'new1', 'chargeDock'), '')
+  const origin = r.o.new1
+  assert.equal(origin.a, 127)
+  putLevel(r, 'new1', 0)
+  assert.equal(placeItem(ctx, 'new2', 'chargeDock', origin), '')
+  const twin = r.o.new2
+  assert.equal(twin.a, 127)
+  assert.equal(hit(origin, twin, 0), false)
+  assert.equal(level(r, 'new2'), 100)
+  rotateItem(r, 'desk', 90)
+  for (const o of [origin, twin]) {
+    close(o.a, 180)
+    for (const point of corners(o)) {
+      const q = roomToLocal(desk, point.x, point.z)
+      assert.ok(Math.abs(q.x) <= desk.w / 2 && Math.abs(q.z) <= desk.d / 2)
+    }
+    assert.ok(!deskItems(r, g, s).some(d => hit(o, d)))
+  }
+  resizeObject(ctx, 'new2', { w: 8.4, h: 10 })
+  close(origin.w, 5.2)
+  close(twin.w, 8.4)
+  replaceItem(r, 'new2', 'controller')
+  close(twin.w, 16)
+  close(origin.w, 5.2)
+})
+
+test('a strip sits flush after resizing or changing walls and detects blocked wall spans', () => {
+  const ctx = setup(),
+    { r } = ctx
+  placeItem(ctx, 'new1', 'wallStrip')
+  const o = r.o.new1
+  assert.equal(wallConflict(r, o), '')
+  assert.equal(placeItem(ctx, 'new2', 'wallStrip', o), '')
+  assert.equal(hit(o, r.o.new2, 0), false)
+  for (const [wall, axis, limit] of [
+    ['north', 'z', 0],
+    ['south', 'z', r.D],
+    ['west', 'x', 0],
+    ['east', 'x', r.L],
+  ]) {
+    mount(r, 'new1', wall)
+    for (const depth of [2.9, 3.17, 1.21]) {
+      resizeObject(ctx, 'new1', { d: depth })
+      close(o.d, depth)
+      close(Math.abs(limit - o[axis]), depth / 2, 0.00051)
+    }
+    resizeObject(ctx, 'new1', {}, true)
+    close(o.d, 2.9)
+    close(Math.abs(limit - o[axis]), 1.45)
+  }
+  mount(r, 'new1', 'north')
+  moveItem(r, 'new1', r.power.x, 0)
+  o.y = r.power.panel.bottom + 1
+  assert.equal(wallConflict(r, o), '木板')
+  mount(r, 'new1', 'east')
+  moveItem(r, 'new1', r.L, r.D / 2)
+  assert.equal(wallConflict(r, o), '阳台推拉门')
+})
+
+test('a full desk puts an oversized product on the floor and reports the change', () => {
+  const ctx = setup()
+  const message = placeItem(ctx, 'new1', 'deskRack', null, { w: 65, d: 57, h: 20 })
+  assert.match(message, /桌面空间不足/)
+  const item = ctx.r.o.new1
+  close(item.y, 0)
+  assert.equal(item.parent, '')
+  assert.equal(item.mount, 'floor')
+  assert.ok(!Object.values(ctx.r.o).some(o => o !== item && hit(item, o)))
 })

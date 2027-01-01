@@ -1,14 +1,8 @@
 import assert from 'node:assert/strict'
+import { products } from './products.mjs'
 import { exercise } from './browser-helpers.mjs'
 
-const kinds = {
-  chargeDock: 'DS5 手柄充电座',
-  cdPlayer: '桌面小型 CD 机',
-  wallStrip: '挂墙式固定插排',
-  deskRack: '桌面小型收纳架',
-  chargeStation: '桌面充电站',
-  controller: 'DS5 手柄',
-}
+const kinds = Object.fromEntries(Object.entries(products).map(([kind, [label]]) => [kind, label]))
 
 await exercise(async ({ page, first, click, act, frames, capture, change, reset, number }) => {
   await click('[data-home="room"]')

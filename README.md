@@ -1,6 +1,6 @@
 # 桌面布局规划
 
-**[在线编辑布局](https://akihazhang.github.io/desk-layout/)**　·　**[直接观赏](https://akihazhang.github.io/desk-layout/?mode=view)**　·　[维护指南](AGENTS.md)　·　[部署记录](https://github.com/AkihaZhang/desk-layout/actions)
+**[在线编辑布局](https://akihazhang.github.io/desk-layout/)**　·　**[直接观赏](https://akihazhang.github.io/desk-layout/?mode=view)**　·　**[近看六款配件](https://akihazhang.github.io/desk-layout/?product=controller)**　·　[维护指南](AGENTS.md)　·　[部署记录](https://github.com/AkihaZhang/desk-layout/actions)
 
 用自己的房间试摆一台电脑。可以在全屋里移动桌椅和电钢琴，也可以进入书桌近景，看看机箱放在哪里、接线怎么走、抽屉拉开会不会挡住东西。页面直接在浏览器运行，支持保存一份带当前布局的离线 HTML。
 
@@ -35,15 +35,31 @@
 | 机箱     | 金河田墨屿白色，宽 220、深 370、高 408 mm，可调托板和朝向                                                      |
 | 游戏机   | PS5 Slim 数字版竖放为默认值，裸机宽 80、深 216、高 358 mm，可试换光驱版。支架单独建模                          |
 | 无线设备 | 小米 AX3000T，可随支撑面一起移动。设备端口和布线为布局示意                                                     |
-| 数码添置 | 新增 DS5 手柄充电座、DS5 手柄、桌面小型 CD 机、桌面充电站、桌面小型收纳架和挂墙式固定插排，详见下方说明        |
 
-家具输入用厘米，桌面设备输入用毫米，界面各字段会标明单位。机箱、屏幕和音箱等设备共用三套桌面方案的尺寸参数。具体设备的标称规格可查阅 [PlayStation 机身说明](https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/)、[USB 接口说明](https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/) 和 [小米路由器规格](https://www.mi.com/global/product/xiaomi-router-ax3000t/specs/)。
-
-「全屋 → 添置 → 数码」新增六个可直接放入场景的模型。DS5 手柄充电座按索尼约 52 × 62 × 159 mm（宽 × 高 × 深）的充电座规格建模，场景默认宽 × 深 × 高为 52 × 159 × 62 mm，包含白色侧翼和前后两只黑色手柄托架；DS5 手柄按 160 × 106 × 66 mm 平放建模，采用连续双握把轮廓、黑色中央鞍部、白色触控板、光条、方向键和四枚符号按键。桌面小型 CD 机（220 × 160 × 75 mm）、挂墙式固定插排（320 × 54 × 64 mm）、桌面小型收纳架（300 × 160 × 220 mm）与桌面充电站（220 × 130 × 85 mm）为常见桌面单品外观与尺寸示意。充电座规格可查阅 [Sony 充电座说明书](https://manuals.playstation.net/document/pdf/CFI-ZDS1N-2.pdf)。
-
-添加这些模型前，可在「添置 → 按尺寸添置」选择模型并手动填写宽、深、高（厘米）；添加后仍可在物件面板的「外形尺寸」拖动滑块、直接输入数字或点「恢复默认」逐件校正。桌面模型默认落在书桌空位，挂墙插排默认固定在书桌右侧墙面，可在「放置位置」改挂墙位置。所有新物件都有独立编号、图层显隐、透明度、复制和移除。
+家具和全屋添置的配件输入用厘米，书桌内置设备输入用毫米，界面各字段会标明单位。机箱、屏幕和音箱等设备共用三套桌面方案的尺寸参数。具体设备的标称规格可查阅 [PlayStation 机身说明](https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/)、[USB 接口说明](https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/) 和 [小米路由器规格](https://www.mi.com/global/product/xiaomi-router-ax3000t/specs/)。
 
 房间和未实测的安装细节按现场画面估算。碰撞检查使用简化包围盒，线长包含估计余量。开孔前请在实物上复核板材、滑轨、插头、线径和走线空间。腕托、屏幕支架及机箱内部元件等细节以实物为准。
+
+## 六款数码配件
+
+[![六件配件的 Blender 合照，点击可进入三维预览](docs/accessories.jpg)](https://akihazhang.github.io/desk-layout/?product=controller)
+
+1. 在「全屋 → 添置 → 数码」点卡片右上角的「近看模型」，拖动旋转，滚轮或双指缩放。放大后用右键或双指平移，双击复位。用左右箭头切换配件，按 `Esc` 回到房间。也可以按 `⌘ / Ctrl + K` 搜型号。
+2. 点卡片或预览窗口里的「添加」按参考尺寸摆放。想先改大小，可以点「按尺寸添置」，用**厘米**填宽、深、高。桌上配件会尝试两种朝向，桌面放不下时会提示并暂放地面。插排会先在书桌后方找一段空墙，可以改挂到其他墙面。
+3. 选中物件，在「外形尺寸」拖滑块、直接输数值或点「恢复默认」。点「近看模型」查看改动后的比例。每件和它的副本都能独立移动、调尺寸、隐藏或调透明度。隐藏只改变显示，「移出房间」才会释放占地。
+
+下表按**宽 × 深 × 高**列出网页默认外廓，单位为毫米。点物件名可以旋转查看，点型号可以核对参考资料。
+
+| 配件                                                                            | 参考型号                                                                                                              | 外廓（mm）            | 造型与取值                                                     |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------- |
+| [无线手柄](https://akihazhang.github.io/desk-layout/?product=controller)        | [索尼 DualSense CFI-ZCT1W](https://www.playstation.com/en-gb/accessories/dualsense-wireless-controller/buy-now/)      | 160 × 106 × 66        | 平放，包含握把、摇杆、触控板、肩键和充电触点                   |
+| [手柄双充座](https://akihazhang.github.io/desk-layout/?product=chargeDock)      | [索尼 CFI-ZDS1](https://www.playstation.com/en-gb/accessories/dualsense-charging-station/)                            | 52 × 159 × 62         | 前后两组充电槽和触点，放上桌时优先横向摆放                     |
+| [天窗 CD 机](https://akihazhang.github.io/desk-layout/?product=cdPlayer)        | [飞傲 DM13 BT](https://www.fiio.com/dm13_parameters)                                                                  | 137.5 × 144.7 × 28.7  | 透明上盖、光盘、前屏、按键和背部接口                           |
+| [三合一充电站](https://akihazhang.github.io/desk-layout/?product=chargeStation) | [贝尔金 WIZ017](https://www.belkin.com/au/p/3-in-1-wireless-charger-with-official-magsafe-charging-15w/P-WIZ017.html) | 172 × 133.73 × 143.64 | 深、高采用产品参数。宽度按照片估算两端充电盘的总跨度           |
+| [壁挂四位插排](https://akihazhang.github.io/desk-layout/?product=wallStrip)     | [公牛 GN-B2040](https://best.pconline.com.cn/youhui/15420799.html)                                                    | 255 × 29 × 54         | 按第三方资料估算横挂外壳，不含外接线缆。可单独摆放，保留原墙插 |
+| [双层收纳架](https://akihazhang.github.io/desk-layout/?product=deskRack)        | [山崎 Tosca 7816](https://www.yamajitsu.co.jp/products/242637)                                                        | 330 × 120 × 190       | 两层木纹搁板、弯折金属框和防滑脚                               |
+
+六件模型用 Blender 根据公开规格和产品照片重建，曲面、内部结构和接口位置均有简化。用于试摆和估算占地，预留接头、走线和安装空间时请以手头实物为准。原有房间和设备仍由 Three.js 参数化生成。
 
 ## 本机开发
 
@@ -63,6 +79,17 @@ npm run preview
 
 `npm run check` 依次检查格式、运行单元测试并构建。只需要构建时运行 `npm run build`。将 `dist/index.html` 单独复制到其他位置即可离线打开。
 
+### 修改 Blender 模型
+
+日常开发和部署直接使用仓库里的 GLB 与缩略图。要改外形，安装 Blender 4.5 LTS，修改 [建模脚本](tools/blender)，在项目根目录运行下列命令。若 `blender` 不在 PATH 中，先把环境变量 `BLENDER` 设为可执行文件的完整路径。
+
+```sh
+npm run models -- --render
+npm run check
+```
+
+`.cache/accessories/` 中的 `accessories.blend` 保留可编辑零件、灯光和相机，同目录有六个通用 GLB 与合照 `studio.png`。只需更新模型和卡片时可省略 `-- --render`。脚本会覆盖生成文件，手工编辑的工程请另存。网页使用 `src/assets/accessories/` 里的压缩版，详见[维护指南](AGENTS.md)。
+
 ## 浏览器与三维验证
 
 ```sh
@@ -71,10 +98,13 @@ npm run test:browser
 npm run test:view
 npm run test:snapshots
 npm run test:scene
-npm run test:perf
+npm run test:accessories
+npm run test:inspection
+WITH_GEAR=1 npm run test:perf
+WITH_GEAR=1 WITH_VIEWER=1 npm run test:perf
 ```
 
-交互测试检查预设、灯光、快照、尺寸和移动端布局。`test:view` 进出真实全屏，对比观赏前后导出的物体数据，并检查横竖屏及窄屏布局。`test:snapshots` 验证旧网址的快照迁移和 JSON 兼容。安装 Playwright WebKit 后可用 `ROOM_BROWSER=webkit npm run test:view` 复测。场景测试下载网页导出的 GLB，逐层应用变换并核对墙板、插座与主机外壳。性能测试统计室内走动加转向时 WebGL 实际绘制的帧数。60 FPS 是目标，结果受设备、浏览器和显示器影响。macOS 默认优先使用已安装的 Chrome。测试产物只写入 `test-results/`。
+交互测试检查预设、灯光、快照、尺寸和移动端布局。`test:view` 进出真实全屏，对比观赏前后导出的物体数据，并检查横竖屏及窄屏布局。`test:snapshots` 验证旧网址的快照迁移和 JSON 兼容。安装 Playwright WebKit 后可用 `ROOM_BROWSER=webkit npm run test:view` 复测。场景测试下载网页导出的 GLB，逐层应用变换并核对墙板、插座与主机外壳。`test:accessories` 检查手动输入、摆放、缩放和独立显隐，`test:inspection` 检查六件预览、直达链接、桌面与手机布局、复制和离线重开。性能测试统计室内走动加转向时 WebGL 实际绘制的帧数。`WITH_GEAR=1` 一次加入六件，`WITH_VIEWER=1` 切换到观赏模式。60 FPS 是目标，结果受设备、浏览器和显示器影响。macOS 默认优先使用已安装的 Chrome。测试产物只写入 `test-results/`。
 
 ## 发布与数据
 
