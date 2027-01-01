@@ -4,7 +4,7 @@ import { layerHit, level, altered, markEnv, pickable, assign } from '../model/la
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { group, patch, V, PI } from './parts.js'
+import { group, patch, V, PI, release } from './parts.js'
 import { piece } from './pieces.js'
 import { shell } from './shell.js'
 import { wireRoom } from './house-wires.js'
@@ -91,15 +91,6 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
   let plane = new T.Plane(),
     pointer = new T.Vector2(),
     ray = new T.Raycaster()
-  function disposeTree(tree) {
-    if (!tree) return
-    tree.removeFromParent()
-    tree.traverse(o => {
-      if (o.userData.borrow) return
-      if (o.geometry) o.geometry.dispose()
-      if (o.material?.userData?.dynamic) o.material.dispose()
-    })
-  }
   const borrow = (g, o) => {
     const t = o.clone(true)
     t.visible = true
@@ -172,7 +163,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
     const obj = items[k],
       { r } = get()
     targets = targets.filter(m => m.userData.rid !== k)
-    for (const child of [...obj.children]) disposeTree(child)
+    for (const child of [...obj.children]) release(child)
     obj.scale.setScalar(1)
     obj.add(piece(r.o[k], r))
     obj.traverse(c => {
@@ -273,7 +264,7 @@ export function worldStage({ cv, host, renderer, get, invalidate, source, motion
   }
   function populate() {
     const { r, g, s, ui } = get()
-    disposeTree(root)
+    release(root)
     roomCables = deskCables = null
     root = group(scene, '桌面布局规划')
     items = {}

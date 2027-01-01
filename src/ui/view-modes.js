@@ -142,7 +142,7 @@ export function bindViewModes({ stage, prepare, refresh, message, expand }) {
   window.addEventListener(
     'keydown',
     event => {
-      if (event.key !== 'Escape' || (!fullscreenElement() && !fill)) return
+      if (event.key !== 'Escape' || $('dialog[open]') || (!fullscreenElement() && !fill)) return
       event.stopImmediatePropagation()
       if (!event.repeat) toggleFullscreen()
     },

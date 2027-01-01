@@ -1,5 +1,6 @@
 import { itemName, objectLayers, level, smallLabels, equipment } from '../model/layers.js'
 import { idNames, variants, optionsFor, type } from '../model/space.js'
+import catalog from '../model/accessories.json' with { type: 'json' }
 import { iconsBy, listKinds } from './house-panels.js'
 
 const $ = s => document.querySelector(s)
@@ -419,7 +420,17 @@ function index(ctx) {
     },
     '画质',
   )
-  add('添置物件', '全屋 · 添置', 'Plus', '新增 添加 增加 家具 新物件', () => room('add'), '添置')
+  add(
+    '添置物件',
+    '全屋 · 添置',
+    'Plus',
+    '新增 添加 增加 家具 新物件 数码 配件',
+    () => room('add'),
+    '添置',
+  )
+  add('按尺寸添置', '全屋 · 添置', 'Ruler', '手动尺寸 自定义尺寸 宽 深 高', () =>
+    room('add', '[data-hselect="newKind"]'),
+  )
   add('碰撞、门扇和座椅检查', '全屋 · 检查', 'Scan', '检查 重叠 门口 后退 位置 碰撞 门扇轨迹', () =>
     room('check'),
   )
@@ -492,14 +503,21 @@ function index(ctx) {
   }
   for (let [tab, keys] of Object.entries(listKinds))
     for (let k of keys) {
-      const name = variants[k][0]
+      const name = variants[k][0],
+        product = catalog[k]
       add(
         '添置' + name,
-        '定位到物件库',
+        product?.model || '定位到物件库',
         iconsBy[k] || 'Plus',
-        '增加 新增 添加' + name + ' ' + name + ' ' + (k === 'ergo' ? '工程椅 工学椅' : ''),
+        '增加 新增 添加' +
+          name +
+          ' ' +
+          name +
+          ' ' +
+          (product?.keywords || (k === 'ergo' ? '工程椅 工学椅' : '')),
         () => {
           h.library = tab
+          h.newKind = k
           room('add', '[data-create="' + k + '"]')
         },
       )
@@ -513,7 +531,7 @@ function index(ctx) {
         sub + (o.hidden ? '（移出）' : ''),
         '全屋 · 定位',
         iconsBy[o.kind] || 'Box',
-        (tags[k] || '') + ' ' + name + ' ' + title + ' 移动 定位',
+        (tags[k] || catalog[o.kind]?.model || '') + ' ' + name + ' ' + title + ' 移动 定位',
         () => obj(k),
       )
     if (!k.startsWith('new') && optionsFor(k, type(o)).length > 1)
@@ -849,7 +867,7 @@ export function featureFind(ctx) {
   window.addEventListener(
     'keydown',
     e => {
-      if (ctx.get().viewing || $('#guide').open || e.isComposing || composing || e.keyCode === 229)
+      if (ctx.get().viewing || $('dialog[open]') || e.isComposing || composing || e.keyCode === 229)
         return
       const typing = e.target.matches?.('input,textarea,select,[contenteditable="true"]')
       if (

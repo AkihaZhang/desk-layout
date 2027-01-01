@@ -310,6 +310,48 @@
       </aside>
     </main>
     <div id="functionTip" role="tooltip" hidden><strong></strong><span></span></div>
+    <dialog id="productView" aria-labelledby="productName">
+      <header>
+        <div>
+          <h2 id="productName"></h2>
+          <span data-product-model></span>
+        </div>
+        <nav class="productPager" aria-label="切换配件">
+          <button data-product-step="-1" aria-label="上一件" title="上一件">
+            <i data-i="ChevronRight"></i>
+          </button>
+          <span aria-live="polite"></span>
+          <button data-product-step="1" aria-label="下一件" title="下一件">
+            <i data-i="ChevronRight"></i>
+          </button>
+        </nav>
+        <button type="button" class="icon" data-product-close aria-label="关闭模型预览" autofocus>
+          <i data-i="X"></i>
+        </button>
+      </header>
+      <div
+        class="productStage"
+        role="img"
+        aria-label="配件三维预览，拖动旋转，滚轮或双指缩放，右键或双指平移，双击复位"
+      ></div>
+      <div class="productAngles">
+        <div>
+          <button data-product-angle="hero">立体</button>
+          <button data-product-angle="front">正面</button>
+          <button data-product-angle="back">背面</button>
+          <button data-product-angle="top">俯视</button>
+        </div>
+        <small>拖动旋转 · 右键平移 · 双击复位</small>
+        <div>
+          <button data-product-zoom="0.8" aria-label="缩小预览"><i data-i="Minus"></i></button>
+          <button data-product-zoom="1.25" aria-label="放大预览"><i data-i="Plus"></i></button>
+        </div>
+      </div>
+      <footer>
+        <div><strong data-product-size></strong><small data-product-note></small></div>
+        <button type="button" class="primary" data-product-add><i data-i="Plus"></i>添加</button>
+      </footer>
+    </dialog>
     <dialog id="guide">
       <div class="modal-top">
         <h2>操作与尺寸依据</h2>
@@ -387,6 +429,15 @@
         <h3>物件尺寸与支撑</h3>
         <p>
           从「摆放」选取物件，在「外形尺寸」拖动宽、深、高滑块，或输入数字。家具用厘米，电脑设备用毫米。点「恢复默认」只恢复当前物件的尺寸。墙柜初始锁定，需要先点锁形按钮。支持撤销与重做。物件较大时请在「检查」中核对重叠。
+        </p>
+        <p>
+          在「全屋 → 添置 →
+          数码」点击卡片添加配件，点右上角图标可先看模型。拖动旋转，滚轮或双指缩放，左右方向键切换款式，按
+          Esc
+          关闭。放大后可用右键或双指拖动细看，双击画面复位。摆放后点「近看模型」可按当前尺寸检查外形。
+        </p>
+        <p>
+          「按尺寸添置」可用厘米填写宽、深、高。桌上配件优先找空位，空间不足会暂放地面。插排会尝试贴在书桌后方的空墙上，可以改挂其他墙面。尺寸和显隐都能逐件调整。
         </p>
         <p>
           搜索「PS5」可近看数字版主机，切换正背面、显示接线或试换光驱版。数字版外壳按 80 × 216 × 358 mm

@@ -15,6 +15,7 @@ export async function bundlePage({ plugins = [], minify = true } = {}) {
       absWorkingDir: root,
       entryPoints: [file],
       bundle: true,
+      loader: { '.glb': 'binary', '.webp': 'dataurl' },
       write: false,
       charset: 'utf8',
       minify,
@@ -29,6 +30,7 @@ export async function bundlePage({ plugins = [], minify = true } = {}) {
     text('src/index.html'),
     compile('src/styles/index.css'),
     compile('src/main.js', { format: 'iife', plugins }),
+    text('node_modules/gltfpack/LICENSE.md').then(s => 'meshoptimizer\n' + s),
     ...['three', 'lucide'].map(
       async name => name + '\n' + (await text('node_modules/' + name + '/LICENSE')),
     ),

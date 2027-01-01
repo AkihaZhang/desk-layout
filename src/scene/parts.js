@@ -235,6 +235,7 @@ export function release(g) {
   if (!g) return
   g.removeFromParent()
   g.traverse(o => {
+    if (o.userData.borrow) return
     if (o.geometry) o.geometry.dispose()
     if (o.material?.userData?.dynamic) o.material.dispose()
   })

@@ -1,6 +1,19 @@
-import { mounting, keepOffPanel, facing } from './mount.js'
+import { mounting, keepOffPanel, facing, wallConflict } from './mount.js'
 import { round, clamp, bounds, visible } from './state.js'
 
+import catalog from './accessories.json' with { type: 'json' }
+
+export const accessoryKinds = Object.keys(catalog)
+const productVariants = Object.fromEntries(
+  Object.entries(catalog).map(([kind, product]) => [
+    kind,
+    [
+      product.label,
+      ...product.mm.map(n => Math.round(n * 100) / 1000),
+      product.wall ? 'wallGear' : 'small',
+    ],
+  ]),
+)
 export const variants = {
   desk: ['三抽书桌', 150, 50, 76.5, 'table'],
   simple: ['开放书桌', 150, 50, 76.5, 'table'],
@@ -33,6 +46,7 @@ export const variants = {
   book: ['书本', 18, 25, 7, 'small'],
   cup: ['水杯', 9, 9, 13, 'small'],
   headphones: ['头戴耳机', 19, 17, 8, 'small'],
+  ...productVariants,
   ledge: ['壁挂置物板', 42, 22, 10, 'cab'],
 }
 export const names = {
@@ -93,7 +107,9 @@ export function optionsFor(k, t) {
   if (k === 'piano') return ['covered', 'black', 'white']
   if (k === 'ap') return ['antenna', 'disk', 'pod']
   if (k === 'lamp') return ['rings', 'flat']
-  if (t === 'small') return ['plant', 'book', 'cup', 'headphones']
+  if (t === 'wallGear') return accessoryKinds.filter(kind => catalog[kind].wall)
+  if (t === 'small')
+    return ['plant', 'book', 'cup', 'headphones', ...accessoryKinds.filter(kind => !catalog[kind].wall)]
   if (t === 'cab') return ['ledge', 'glass', 'open', 'doors']
   return [...seats, ...cases]
 }
@@ -229,7 +245,7 @@ export function releaseChildren(r, k) {
     }
 }
 export function surfaceHeight(o) {
-  return o.kind === 'ledge' ? o.y + o.h : o.y + o.h
+  return o.y + o.h
 }
 export function follow(r) {
   mounting(r)
@@ -257,7 +273,7 @@ export function follow(r) {
   }
 }
 export function onWall(r, o, wall, n) {
-  o.a = { north: 0, south: 180, west: 90, east: 270 }[wall]
+  o.a = facing[wall]
   const L = ['north', 'south'].includes(wall) ? r.L : r.D,
     v = clamp(n, o.w * 0.5, L - o.w * 0.5)
   Object.assign(
@@ -270,7 +286,7 @@ export function onWall(r, o, wall, n) {
           ? { x: o.d / 2, z: v }
           : { x: r.L - o.d / 2, z: v },
   )
-  constrain(r, o)
+  constrain(r, o, false, false, true)
 }
 export function mount(r, k, v) {
   const o = r.o[k],
@@ -278,7 +294,8 @@ export function mount(r, k, v) {
   detach(r, k)
   if (p) {
     o.parent = v
-    o.a = angle(p.a + (k === 'ap' && v !== 'desk' && p.kind !== 'ledge' ? 180 : 0))
+    const offset = k === 'ap' && v !== 'desk' && p.kind !== 'ledge' ? 180 : catalog[o.kind]?.angle || 0
+    o.a = angle(p.a + offset)
     if (v === 'desk') {
       o.ox = round(p.w / 2 - o.w / 2 - 5)
       o.oz = round(-p.d / 2 + o.d / 2 + 8)
@@ -297,7 +314,7 @@ export function mount(r, k, v) {
     o.y = clamp(o.y < 70 ? 140 : o.y, 0, r.H - o.h)
     onWall(r, o, v, ['north', 'south'].includes(v) ? o.x : o.z)
   }
-  constrain(r, o)
+  constrain(r, o, false, false, Boolean(o.wall))
   follow(r)
 }
 export function replaceItem(r, k, kind) {
@@ -541,7 +558,12 @@ export function checkRoom(r, g, s, ui) {
     if (k !== 'desk' && assets.some(p => hit(p, o))) push(k, name + '与电脑设备位置重叠')
     const fabric = fabrics.find(f => hit(o, f, 0.03))
     if (fabric) push(k, name + (fabric.header ? '与帘头重叠' : '进入窗帘范围'))
-    if (type(o) === 'cab' && Math.min(...edges(r, o)) > 1) push(k, name + '已离墙，请复核固定位置')
+    if (type(o) === 'wallGear') {
+      const blocked = wallConflict(r, o)
+      if (blocked) push(k, name + '与' + blocked + '重叠')
+    }
+    if (['cab', 'wallGear'].includes(type(o)) && Math.min(...edges(r, o)) > 1)
+      push(k, name + '已离墙，请复核固定位置')
     for (let j = i + 1; j < objects.length; j++) {
       const [k2, b] = objects[j]
       if (b.parent === k || o.parent === k2 || b.kind === 'carpet' || !hit(o, b)) continue
@@ -771,47 +793,18 @@ export function freeSpot(r, k, center) {
   const o = r.o[k]
   const invalid = () =>
     Object.values(r.o).some(t => t !== o && t.kind !== 'carpet' && hit(o, t)) || hit(o, doorLeaf(r))
-  const pts = []
-  for (let x = o.w / 2; x <= r.L - o.w / 2; x += 10)
-    for (let z = o.d / 2; z <= r.D - o.d / 2; z += 10) {
+  const pts = [],
+    { dx, dz } = framed(o)
+  for (let x = dx; x <= r.L - dx; x += 10)
+    for (let z = dz; z <= r.D - dz; z += 10) {
       pts.push({ x, z, dist: (x - center.x) ** 2 + (z - center.z) ** 2 })
     }
   for (let p of pts.sort((a, b) => a.dist - b.dist)) {
     o.x = p.x
     o.z = p.z
-    if (!invalid()) return
+    if (!invalid()) return true
   }
   Object.assign(o, center)
   constrain(r, o)
-}
-
-// Find a front-to-back free location. Respect hidden objects, which keep their
-// physical footprint, and allow manual placement when the desk is already full.
-export function findDeskPlace(r, g, s, id) {
-  const o = r.o[id],
-    d = r.o.desk
-  const objects = [
-    ...deskItems(r, g, s),
-    ...Object.entries(r.o)
-      .filter(([k, a]) => k !== id && !a.hidden && a !== d)
-      .map(([, a]) => a),
-  ]
-  let trial = { ...o, w: o.w + 1, d: o.d + 1, y: d.h },
-    choice
-  const dx = o.w / 2,
-    dz = o.d / 2
-  for (let j = 0; j < d.d - 2 * dz - 2 && !choice; j += 2) {
-    for (let i = 0; i < d.w - 2 * dx - 2; i += 2) {
-      const x = -d.w * 0.5 + dx + 3 + i,
-        z = d.d * 0.5 - dz - 3 - j
-      if (x + dx > d.w * 0.5 - 1 || z - dz < -d.d * 0.5 + 2) continue
-      Object.assign(trial, localToRoom(d, x, z))
-      if (!objects.some(a => hit(a, trial, 0.05))) {
-        choice = [x, z]
-        break
-      }
-    }
-  }
-  if (choice) [o.ox, o.oz] = choice
-  return !!choice
+  return false
 }

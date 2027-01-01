@@ -3,7 +3,7 @@ import { copy, clamp, labels, info } from '../model/state.js'
 import { label, checkRoom } from '../model/space.js'
 
 const names = { w: '宽', d: '深', h: '高' }
-const readable = (v, m) => Math.round(v * m * 100) / 100
+const readable = (v, m) => Math.round(v * m * 1000) / 1000
 const objectLabel = (ctx, k) => labels[k] || label(ctx.r.o[k])
 export function sizeEditor(ctx, key) {
   const { current, range, device, locked } = metrics(ctx, key)
@@ -16,7 +16,7 @@ export function sizeEditor(ctx, key) {
       const { min, max, low, high } = range[axis],
         val = readable(current[axis], factor)
       const attr =
-        'aria-label="' + label + names[axis] + '（' + unit + '）" step="' + (device ? 0.1 : 0.01) + '"'
+        'aria-label="' + label + names[axis] + '（' + unit + '）" step="' + (device ? 0.1 : 0.001) + '"'
       const link = device ? '' : ' data-hnum="o.' + axis + '"'
       return (
         '<div class="sizeAxis"><span>' +
@@ -68,7 +68,7 @@ export function sizeEditor(ctx, key) {
             ? '机箱本体不含托板。托板、接线与净空会联动。'
             : device
               ? '以设备正面为准，三个桌面方案共用尺寸。'
-              : '拖动滑块，或直接输入实测尺寸。'
+              : '拖动滑块或输入实测值，仅调整当前物件。'
   return (
     '<section class="stack sizeEditor" data-editor="' +
     key +
@@ -123,6 +123,7 @@ export function bindSizeEditor({ get, stage, house, remember, paintUI, message }
     const ctx = get()
     sameState(ctx, base)
     if (!Number.isFinite(v)) return
+    if (el.type === 'number' && !el.validity.valid) return
     const n = clamp(v, +el.min, +el.max) / factor
     const result = resizeObject(ctx, key, { [axis]: n })
     if (!result) return
@@ -158,7 +159,9 @@ export function bindSizeEditor({ get, stage, house, remember, paintUI, message }
   function commit() {
     if (!active) return
     cancelAnimationFrame(frame)
-    const { key, device } = active
+    const { key, device, el } = active
+    if (el.type === 'number' && !el.validity.valid)
+      message('请输入 ' + el.min + ' 至 ' + el.max + (device ? ' mm' : ' cm') + ' 之间的有效尺寸')
     apply(false)
     active = null
     finalize(key, device)
@@ -177,7 +180,8 @@ export function bindSizeEditor({ get, stage, house, remember, paintUI, message }
       const el = e.target
       if (!el.matches(selector)) return
       e.stopImmediatePropagation()
-      if (!Number.isFinite(el.valueAsNumber) && !active) {
+      if (!active && (!Number.isFinite(el.valueAsNumber) || !el.validity.valid)) {
+        message('尺寸无效，已保留原值。允许范围为 ' + el.min + ' 至 ' + el.max)
         paintUI()
         return
       }

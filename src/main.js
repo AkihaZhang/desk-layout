@@ -828,7 +828,7 @@ document.addEventListener('change', e => {
   paintUI()
 })
 document.addEventListener('keydown', e => {
-  if ($('#guide').open) return
+  if ($('dialog[open]')) return
   if (isViewing()) {
     if (h.active && !e.altKey && !e.ctrlKey && !e.metaKey && house.world.walk(e)) e.preventDefault()
     return
@@ -900,126 +900,132 @@ document.addEventListener('keydown', e => {
     paintUI()
   }
 })
-try {
-  icons()
-  $$('#guide a').forEach(a => {
-    a.target = '_blank'
-    a.rel = 'noreferrer noopener'
-  })
-  stage = setup(get, {
-    before: remember,
-    select: choose,
-    move: adjust,
-    after: () => paintUI(),
-    boreMove: () => {
-      for (let k of ['inset', 'drop']) {
-        const a = $('[data-field="' + k + '"]')
-        if (a) a.value = g[k]
-      }
-      const t = $('#portResult')
-      if (t) t.innerHTML = portResult(s, g)
-    },
-  })
-  stage.build()
-  stage.view(ui.view)
-  stage.loadCamera(saved?.camera)
-  house = createHouse({
-    get,
-    stage,
-    lightChange: (k, v) => sky.change(k, v),
-    remember,
-    message,
-    icons,
-    press,
-    paintUI,
-    changeDim,
-    run,
-    load: worldData,
-    bookmarks,
-    savedCamera: saved?.roomCamera,
-  })
-  layers = layerUI({ get, stage, house, icons, remember, paintUI, message, run })
-  shots = snapshots({
-    bookmarks,
-    get,
-    capture,
-    preview: stage.thumbnail,
-    icons,
-    saveData,
-    message,
-    restore: m => {
-      const previous = capture()
-      try {
-        remember()
-        if (layers.opened()) layers.open(false)
-        applyFrame(m)
-      } catch {
-        undo.pop()
-        applyFrame(previous)
-        throw Error('快照不完整')
-      }
-    },
-    repaint: () => {
-      if (h.active && h.tab === 'size') house.refresh()
-    },
-  })
-  sky = skyControls({
-    get,
-    remember: () => {
-      if (!isViewing()) remember()
-    },
-    refresh: changed => {
-      if (changed) {
-        house.world.dirty()
-        stage.invalidate()
-      }
-      historyUi()
-    },
-  })
-  house.init()
-  stage.paint()
-  featureFind({
-    sky,
-    get,
-    house,
-    stage,
-    run,
-    layers,
-    shots,
-    bookmarks,
-    paintUI,
-    message,
-    dims,
-    monitorDims,
-    setTab,
-    icons,
-  })
-  const sizeEditor = bindSizeEditor({ get, stage, house, remember, paintUI, message })
-  bindViewModes({
-    stage,
-    message,
-    prepare() {
-      sizeEditor.commit()
-      layers.stopPicking()
-      shots.open(false)
-      setMenu(false)
-      stage.endGesture()
-      $('#toast').hidden = true
-    },
-    refresh() {
-      house.world.stopWalk()
-      stage.selectedBounds()
-      paintUI()
-    },
-    expand() {
-      resizeArea()
-      paintUI()
-    },
-  })
-  enableHints()
-  document.body.dataset.ready = 'true'
-} catch (e) {
-  console.error(e)
-  $('#error').hidden = false
-  $('#error span').textContent = String(e)
+async function boot() {
+  try {
+    icons()
+    $$('#guide a').forEach(a => {
+      a.target = '_blank'
+      a.rel = 'noreferrer noopener'
+    })
+    stage = setup(get, {
+      before: remember,
+      select: choose,
+      move: adjust,
+      after: () => paintUI(),
+      boreMove: () => {
+        for (let k of ['inset', 'drop']) {
+          const a = $('[data-field="' + k + '"]')
+          if (a) a.value = g[k]
+        }
+        const t = $('#portResult')
+        if (t) t.innerHTML = portResult(s, g)
+      },
+    })
+    await stage.prepareAccessories()
+    stage.build()
+    stage.view(ui.view)
+    stage.loadCamera(saved?.camera)
+    house = createHouse({
+      get,
+      stage,
+      lightChange: (k, v) => sky.change(k, v),
+      remember,
+      message,
+      icons,
+      press,
+      paintUI,
+      changeDim,
+      run,
+      load: worldData,
+      bookmarks,
+      savedCamera: saved?.roomCamera,
+    })
+    layers = layerUI({ get, stage, house, icons, remember, paintUI, message, run })
+    shots = snapshots({
+      bookmarks,
+      get,
+      capture,
+      preview: stage.thumbnail,
+      icons,
+      saveData,
+      message,
+      restore: m => {
+        const previous = capture()
+        try {
+          remember()
+          if (layers.opened()) layers.open(false)
+          applyFrame(m)
+        } catch {
+          undo.pop()
+          applyFrame(previous)
+          throw Error('快照不完整')
+        }
+      },
+      repaint: () => {
+        if (h.active && h.tab === 'size') house.refresh()
+      },
+    })
+    sky = skyControls({
+      get,
+      remember: () => {
+        if (!isViewing()) remember()
+      },
+      refresh: changed => {
+        if (changed) {
+          house.world.dirty()
+          stage.invalidate()
+        }
+        historyUi()
+      },
+    })
+    house.init()
+    stage.paint()
+    featureFind({
+      sky,
+      get,
+      house,
+      stage,
+      run,
+      layers,
+      shots,
+      bookmarks,
+      paintUI,
+      message,
+      dims,
+      monitorDims,
+      setTab,
+      icons,
+    })
+    const sizeEditor = bindSizeEditor({ get, stage, house, remember, paintUI, message })
+    bindViewModes({
+      stage,
+      message,
+      prepare() {
+        sizeEditor.commit()
+        layers.stopPicking()
+        shots.open(false)
+        setMenu(false)
+        stage.endGesture()
+        $('#toast').hidden = true
+      },
+      refresh() {
+        house.world.stopWalk()
+        stage.selectedBounds()
+        paintUI()
+      },
+      expand() {
+        resizeArea()
+        paintUI()
+      },
+    })
+    enableHints()
+    const product = new URLSearchParams(location.search).get('product')
+    if (product && !isViewing()) house.showProduct(product)
+    document.body.dataset.ready = 'true'
+  } catch (e) {
+    console.error(e)
+    $('#error').hidden = false
+    $('#error span').textContent = String(e)
+  }
 }
+boot()

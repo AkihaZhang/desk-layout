@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { products } from './products.mjs'
 import { Box3, Matrix4, Vector3, Quaternion } from 'three'
 import { exercise } from './browser-helpers.mjs'
 
@@ -132,7 +133,23 @@ await exercise(async ({ click, select, number, download, change, frames }) => {
   const after = moved.position('PS5 Slim · 光驱版')
   near(after[1], 78.5 + 0.8)
   assert.ok(Math.abs(after[2] - ps[2]) > 40)
+  for (const kind of Object.keys(products)) {
+    await click('[data-htab="add"]')
+    await frames()
+    await click('[data-create="' + kind + '"]')
+    await frames()
+  }
+  const extra = await load(await download('closed', 'accessories-room.glb'))
+  for (const [kind, [name, w, d, h]] of Object.entries(products)) {
+    const bounds = extra.extents(extra.named(name))
+    const size = bounds.getSize(new Vector3()).toArray()
+    check(size, kind === 'chargeDock' ? [d, h, w] : [w, h, d], 0.005)
+    if (kind === 'wallStrip') {
+      near(bounds.min.z, 0)
+      near(bounds.min.y, 78.5 + 28)
+    } else near(bounds.min.y, 78.5)
+  }
   console.log(
-    'Checked wall contact, socket position, both console meshes, ports and finishes after changing desk position and height.',
+    'Checked wall contact, socket position, both console meshes, ports, finishes and six new accessory meshes after changing desk position and height.',
   )
 })

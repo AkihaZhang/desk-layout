@@ -86,3 +86,19 @@ export function keepOffPanel(r, desk) {
     if (east) desk.x = mm(r.L - ex - t)
   }
 }
+
+// Test the full rectangle of a wall accessory, including adjustments to its
+// width and height. The panel and the other outlet remain fixed on the wall.
+export function wallConflict(r, o) {
+  const wall = o.wall
+  if (!wall) return ''
+  const along = wall === 'north' || wall === 'south' ? o.x : o.z
+  const overlaps = (center, width, bottom, height) =>
+    Math.abs(center - along) < (width + o.w) / 2 && o.y < bottom + height && o.y + o.h > bottom
+  const board = r.power.panel
+  if (board?.wall === wall && overlaps(board.along, board.w, board.bottom, board.h)) return '木板'
+  if (r.supply.wall === wall && overlaps(r.supply.x, 10, r.supply.h - 5, 10)) return '墙插'
+  if (wall === 'west' && overlaps(r.doorAt + r.doorW / 2, r.doorW + 12, 0, r.doorH + 7)) return '门框'
+  if (wall === 'east' && overlaps(r.D / 2, r.glassW + 8, 0, r.glassH + 2)) return '阳台推拉门'
+  return ''
+}

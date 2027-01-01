@@ -1,8 +1,12 @@
+import catalog from '../model/accessories.json' with { type: 'json' }
+import { productCard } from './product-card.js'
+import { axes, itemLimits } from '../model/measurements.js'
 import { sizeEditor } from './size-ui.js'
 import { psOptions } from './console-panel.js'
 import { equipmentPanel, quickOpacity } from './layer-ui.js'
 import { level, hardwareOptions, itemName } from '../model/layers.js'
 import {
+  accessoryKinds,
   variants,
   edges,
   roomToLocal,
@@ -124,11 +128,13 @@ const named = (r, k) => {
 }
 const objOpts = list => Object.fromEntries(list.map(k => [k, variants[k][0]]))
 export const listKinds = {
+  digital: accessoryKinds,
   seat: ['ergo', 'mist', 'bench', 'red', 'stool', 'low'],
   floor: ['shelf', 'cart', 'rack', 'custom', 'ledge', 'carpet', 'floorLamp', 'pot'],
   small: ['plant', 'book', 'cup', 'headphones'],
 }
 export const iconsBy = {
+  ...Object.fromEntries(accessoryKinds.map(k => [k, catalog[k].icon])),
   ergo: 'Armchair',
   mist: 'Armchair',
   red: 'Square',
@@ -278,6 +284,9 @@ export function housePanels({ get, stage, bookmarks }) {
         i(level(r, k) ? 'Eye' : 'EyeOff') +
         '</button></div>' +
         quickOpacity(r, k) +
+        (catalog[o.kind]
+          ? row(title(catalog[o.kind].model) + b('inspect', '近看模型', 'ScanEye', 'link'))
+          : '') +
         (blocked ? sub('已锁定，点锁形按钮后可以移动和替换。') : '') +
         (o.hidden ? b('hide', '放回房间', 'Eye') : '') +
         (k === 'desk' ? b('desk', '编辑主机、屏幕、音箱及走线', 'Monitor', 'primary') : '') +
@@ -324,7 +333,7 @@ export function housePanels({ get, stage, bookmarks }) {
         status(check),
     )
     text += sizeEditor(get(), k) + equipmentPanel(r, s)
-    const isMounted = t === 'ap' || t === 'small' || t === 'cab'
+    const isMounted = t === 'ap' || t === 'small' || t === 'cab' || t === 'wallGear'
     if (isMounted) {
       const surfaces = Object.fromEntries(
         keys
@@ -332,7 +341,7 @@ export function housePanels({ get, stage, bookmarks }) {
           .map(n => [n, named(r, n)]),
       )
       const opts =
-        t === 'cab'
+        t === 'cab' || t === 'wallGear'
           ? { free: '自由定位', ...wallNames }
           : {
               ...surfaces,
@@ -470,15 +479,28 @@ export function housePanels({ get, stage, bookmarks }) {
   }
 
   function sectionAdd() {
-    const { h } = get(),
-      t = h.library
+    const { h, r } = get()
+    const t = Object.hasOwn(listKinds, h.library) ? h.library : 'digital'
+    const keys = Object.values(listKinds).flat()
+    const manualKind = keys.includes(h.newKind) ? h.newKind : accessoryKinds[0]
+    const kindOptions = objOpts(keys)
+    const fields = axes
+      .map((axis, i) => {
+        const [min, max] = itemLimits(r, manualKind, axis)
+        const value = variants[manualKind][i + 1]
+        const title = ['宽', '深', '高'][i]
+        return `<label>${title}<span class="field"><input type="number" inputmode="decimal" required step="0.001"
+        data-add-dim="${axis}" aria-label="新增物件${title}（厘米）" min="${min}" max="${max}" value="${value}"><small>cm</small></span></label>`
+      })
+      .join('')
     return (
       sec(
-        row('<h2>添置物件</h2>' + flag('尺寸可调')) +
-          switcher('library', { seat: '座椅', floor: '家具', small: '小物件' }, t) +
+        row('<h2>添置物件</h2>' + b('sizeEntry', '按尺寸添置', 'Ruler', 'link')) +
+          switcher('library', { digital: '数码', seat: '座椅', floor: '家具', small: '小物' }, t) +
           '<div class="catalog">' +
           listKinds[t]
             .map(k => {
+              if (catalog[k]) return productCard(k)
               const [name, w, d, h] = variants[k]
               return (
                 '<button data-create="' +
@@ -494,8 +516,26 @@ export function housePanels({ get, stage, bookmarks }) {
             })
             .join('') +
           '</div>' +
-          sub('点击添加，单位为厘米。小物件可以放在桌面和边几上。自定义柜体可以模拟其他家具的占地。'),
-      ) + itemsList()
+          sub(
+            t === 'digital'
+              ? '点卡片添加，点右上角近看模型。桌面放不下时会另找空位。'
+              : '点击添加。下方可手动填写尺寸，单位为厘米。',
+          ),
+      ) +
+      sec(
+        row(title('按尺寸添置') + b('resetEntry', '恢复默认', 'RotateCcw', 'link')) +
+          '<div class="manualAdd" data-add-form>' +
+          pick('newKind', kindOptions, manualKind, false, '按尺寸添置的模型') +
+          '<div class="triple">' +
+          fields +
+          '</div>' +
+          '<button class="primary manualAddBtn" data-hact="createSized" type="button">' +
+          i('Plus') +
+          '按设定尺寸添置</button>' +
+          '</div>' +
+          sub(catalog[manualKind]?.note || '添加后可在「摆放」里继续微调尺寸。'),
+      ) +
+      itemsList()
     )
   }
   function roomSettings() {

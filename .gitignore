@@ -37,3 +37,9 @@ dist/
 /常用视角*.json
 /*.html
 /coverage/
+
+# Blender product source and optimized models
+__pycache__/
+.ruff_cache/
+*.pyc
+!src/assets/accessories/*.glb

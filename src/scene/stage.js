@@ -1,4 +1,6 @@
 import { sceneTip } from '../ui/hints.js'
+import { productView } from './product-view.js'
+import { loadAccessories } from './gear.js'
 import { piece } from './pieces.js'
 import { rad, roomToLocal } from '../model/space.js'
 import { motionBudget } from './motion.js'
@@ -52,6 +54,11 @@ export function setup(get, callbacks) {
   cv.setAttribute('aria-label', '桌面布局交互模型。拖动物品，拖空白旋转。可在摆放面板用数字定位。')
   cv.tabIndex = 0
   host.append(cv)
+  const inspection = productView(renderer, invalidate, () => {
+    oldW = oldH = 0
+    resize()
+    invalidate()
+  })
   renderer.outputColorSpace = T.SRGBColorSpace
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
@@ -298,6 +305,7 @@ export function setup(get, callbacks) {
     drawerAnimation = requestAnimationFrame(step)
   }
   function setupFrame() {
+    if (inspection.active) return
     let w = host.clientWidth,
       h = host.clientHeight
     if (!w || !h) return
@@ -389,6 +397,7 @@ export function setup(get, callbacks) {
   }
   function paint(t = performance.now()) {
     pending = 0
+    if (inspection.active) return inspection.render()
     if (!env || !host.clientWidth) return
     const walking = world?.active && world.advance(t)
     if (walking) {
@@ -1309,6 +1318,11 @@ export function setup(get, callbacks) {
   }
   return {
     collectibleSize: () => env?.drawers?.getObjectByName('RX-105 Ξ · 静态摆件')?.userData.dimensions,
+    prepareAccessories: () => loadAccessories(renderer),
+    inspectProduct(kind, current, onAdd) {
+      world?.stopWalk()
+      inspection.show(kind, current, onAdd)
+    },
     attach,
     activate,
     reflow() {

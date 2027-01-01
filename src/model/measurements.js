@@ -76,7 +76,6 @@ export function editDimension({ r, g, plans }, id, val) {
 }
 export const axes = ['w', 'd', 'h']
 const fromModel = ([w, h, d]) => ({ w, d, h })
-const roundCm = v => Math.round(v * 100) / 100
 const screenKeys = { w: 'm', d: 'totalD', h: 'displayH' }
 const ranges = {
   desk: [
@@ -100,6 +99,14 @@ const ranges = {
     [20, 58],
   ],
 }
+// Catalog creation and subsequent edits use the same numeric bounds.
+// The physical depth of a wall-mounted strip, for example, can be below 3 cm.
+export function itemLimits(r, kind, axis) {
+  if (chair({ kind }) && axis === 'h') return [85, 155]
+  const category = variants[kind][4]
+  const small = category === 'small' || category === 'wallGear'
+  return [axis === 'h' || small ? 0.5 : 3, axis === 'h' ? r.H : 500]
+}
 export function metrics({ g, r }, key) {
   const o = r.o[key],
     device = !o
@@ -114,8 +121,7 @@ export function metrics({ g, r }, key) {
       const v = defaults[axis]
       if (device)
         return [Math.max(0.5, round(v * 0.45)), Math.min(axis === 'd' ? 60 : 120, round(v * 2.4))]
-      if (chair(o) && axis === 'h') return [85, 155]
-      return [axis === 'h' ? 0.5 : 3, axis === 'h' ? r.H : 500]
+      return itemLimits(r, o.kind, axis)
     })
   const range = Object.fromEntries(
     axes.map((axis, i) => {
@@ -162,10 +168,15 @@ export function resizeObject(context, key, changes, reset = false) {
   if (model.locked) return
   const { range, current, device, defaults } = model
   const next = reset ? { ...defaults } : { ...current }
-  if (!reset)
-    for (const axis of axes)
-      if (Number.isFinite(changes[axis]))
-        next[axis] = roundCm(clamp(changes[axis], range[axis].low, range[axis].high))
+  if (!reset) {
+    // Built-in equipment uses 0.1 mm. Keep catalog dimensions to 0.01 mm.
+    const precision = device || key === 'desk' ? 100 : 1000
+    for (const axis of axes) {
+      if (!Number.isFinite(changes[axis])) continue
+      const { low, high } = range[axis]
+      next[axis] = Math.round(clamp(changes[axis], low, high) * precision) / precision
+    }
+  }
   if (key === 'desk' || key === 'screen') {
     for (const axis of axes) {
       const field = key === 'desk' ? axis : screenKeys[axis]
